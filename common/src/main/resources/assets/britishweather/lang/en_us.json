@@ -1,26 +1,7 @@
 {
-  "br.config.title": "British Weather",
-
-  "br.config.category.weather": "Weather Settings",
-  "br.config.category.weather.lat": "Manual Latitude",
-  "br.config.category.weather.lat.description": "Latitude value that will be used if Location Method is Manual",
-  "br.config.category.weather.long": "Manual Longitude",
-  "br.config.category.weather.long.description": "Longitude value that will be used if Location Method is Manual",
-  "br.config.category.weather.fetchWeatherIntervalSecs": "Check weather state interval",
-  "br.config.category.weather.fetchWeatherIntervalSecs.description": "How often this mod will fetch the current weather, in seconds.",
-  "br.config.category.weather.locationMethod": "Location Method",
-  "br.config.category.weather.locationMethod.description": "Which location method is used to get the weather.",
-  "br.config.category.weather.shouldShowLocation": "Should show location to clients",
-  "br.config.category.weather.shouldShowLocation.description": "If your current weather location should be shown to clients who use /brweather",
-
-  "br.config.category.weather.ip": "IP",
-  "br.config.category.weather.manual": "Manual",
-  "br.config.category.weather.postcode": "Postcode",
-  "br.config.category.weather.postcode.description": "What postcode to use if using postcode location method. Please use a full postcode with no spaces. United Kingdom only (no zip codes or any other form of postal identifiers)",
+  "br.config.title": "British Compass",
 
   "br.config.category.admin": "Admin",
-  "br.config.category.admin.hailShouldDealDamage": "Should hail deal damage",
-  "br.config.category.admin.hailShouldDealDamage.description": "If heavy hail conditions will deal damage to players and all mobs.",
   "br.config.category.admin.debug": "Debug mode",
   "br.config.category.admin.debug.description": "If to show more verbose logs, possibly early features and commands.",
 
@@ -49,13 +30,9 @@
   "br.config.category.compass.shouldShowKeyHelper": "Key table in pin view",
   "br.config.category.compass.shouldShowKeyHelper.description": "if a table of keybinds should be shown in pin view.",
 
-  "death.attack.hail_damage": "%1$s was made into holey cheese by hail. Perhaps wear a helmet?",
-
-  "br.command.brweather.message": "Weather is currently %s in %s",
-  "br.command.brweather.message_no_location": "Weather is currently %s",
   "br.command.refresh.success": "Refreshed weather",
 
-  "key.category.britishweather.keybinds": "British Weather",
+  "key.category.britishweather.keybinds": "British Compass",
   "br.keybind.showPins": "Pin view",
   "br.keybind.debug": "Debug",
   "br.keybind.delete_pin": "Delete pin",

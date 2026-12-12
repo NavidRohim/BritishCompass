@@ -25,8 +25,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class ClientCommon
 {
-    private static String currentServerName = "";
-    private static ClientWeatherManager WEATHER_MANAGER;
     public static Compass compass;
 
     public static final SoundEvent SCROLL = SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "scroll"));
@@ -38,7 +36,6 @@ public class ClientCommon
 
     public static void init()
     {
-        WEATHER_MANAGER = new ClientWeatherManager();
         compass = Compass.init();
 
         EntryManager.registerPersistentPin(PinEntry.PIN_ID, PinEntry.CODEC);
@@ -58,11 +55,6 @@ public class ClientCommon
         }
     }
 
-    public static ClientWeatherManager getWeatherManager()
-    {
-        return WEATHER_MANAGER;
-    }
-
     public static void tickClient(@NotNull LocalPlayer player)
     {
         Compass.getInstance().tick(player);
@@ -74,7 +66,6 @@ public class ClientCommon
      */
     public static void joinServerEvent()
     {
-        ClientCommon.WEATHER_MANAGER.reset();
         Compass.prepareAndLoad();
     }
 

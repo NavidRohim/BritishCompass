@@ -2,59 +2,13 @@ package me.brynview.navidrohim.common.config;
 
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
-import me.brynview.navidrohim.BritishWeather;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
-import me.brynview.navidrohim.server.config.CommonConfig;
-import me.brynview.navidrohim.server.weather.sources.WeatherLocationSource;
-import me.brynview.navidrohim.server.weather.sources.WeatherLocationSources;
+import me.brynview.navidrohim.common.CommonConfig;
 
 public class FabricConfig implements CommonConfig
 {
-
-    @Override
-    public Float getLongitude()
-    {
-        return FabricConfigSerializer.lon;
-    }
-
-    @Override
-    public Float getLatitude()
-    {
-        return FabricConfigSerializer.lat;
-    }
-
-    @Override
-    public Integer getWeatherFetchIntervalInTicks()
-    {
-        return FabricConfigSerializer.weatherStatusRefreshIntervalTicks + 1; // Convert to ticks
-    }
-
-    @Override
-    public WeatherLocationSource getLocationSource()
-    {
-        return WeatherLocationSources.getSource(FabricConfigSerializer.locationOptions);
-    }
-
-    @Override
-    public String getPostcode()
-    {
-        return FabricConfigSerializer.postcode;
-    }
-
-    @Override
-    public boolean shouldShowLocationToClients()
-    {
-        return FabricConfigSerializer.shouldShowLocationToClients;
-    }
-
-    @Override
-    public boolean hailShouldDealDamage()
-    {
-        return FabricConfigSerializer.hailShouldDealDamage;
-    }
-
     @Override
     public boolean debug()
     {

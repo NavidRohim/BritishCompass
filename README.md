@@ -1,4 +1,4 @@
-# British Weather (It's bad..)
+# British Compass (It's even worse..)
 
 This mod will change your in-game weather to your current weather in real life.
 

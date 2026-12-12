@@ -1,29 +1,13 @@
-package me.brynview.navidrohim.server.config;
+package me.brynview.navidrohim.common;
 
-import com.google.gson.JsonObject;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
-import me.brynview.navidrohim.server.weather.sources.WeatherLocationSource;
 
 /*
 Any new mod loaders should implement this
  */
 public interface CommonConfig
 {
-    Float getLongitude();
-
-    Float getLatitude();
-
-    Integer getWeatherFetchIntervalInTicks();
-
-    WeatherLocationSource getLocationSource();
-
-    String getPostcode();
-
-    boolean shouldShowLocationToClients();
-
-    boolean hailShouldDealDamage();
-
     boolean debug();
 
     boolean shouldRenderCompass();

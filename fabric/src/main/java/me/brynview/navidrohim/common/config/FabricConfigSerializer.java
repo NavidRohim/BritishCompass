@@ -29,21 +29,6 @@ public class FabricConfigSerializer
             .build();
 
     @SerialEntry
-    public static float lat = Constants.DefaultConfigValues.latitude; // Default lat
-    @SerialEntry
-    public static float lon = Constants.DefaultConfigValues.longitude; // Default lon
-    @SerialEntry
-    public static int weatherStatusRefreshIntervalTicks = Constants.DefaultConfigValues.weatherRefreshInterval; // Fetch every 3 minutes by default
-    @SerialEntry
-    public static String postcode = Constants.DefaultConfigValues.postcode; // Default postcode
-    @SerialEntry
-    public static String locationOptions = Constants.DefaultConfigValues.defaultLocationMethod.getIdentifier();
-
-    @SerialEntry
-    public static boolean shouldShowLocationToClients = Constants.DefaultConfigValues.shouldShowLocationToClients;
-    @SerialEntry
-    public static boolean hailShouldDealDamage = Constants.DefaultConfigValues.hailShouldDealDamage;
-    @SerialEntry
     public static boolean debug = Constants.DefaultConfigValues.debug;
 
     @SerialEntry
