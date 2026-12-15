@@ -9,7 +9,7 @@
     ],
     "contact": {},
     "license": "${license}",
-    "icon": "assets/britishweather/icon.png",
+    "icon": "assets/britishcompass/icon.png",
     "environment": "*",
     "entrypoints": {
         "main": [

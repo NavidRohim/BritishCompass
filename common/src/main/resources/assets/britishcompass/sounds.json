@@ -1,7 +1,7 @@
 {
   "scroll": {
     "sounds": [
-      "britishweather:scroll"
+      "britishcompass:scroll"
     ]
   }
 }

@@ -22,7 +22,6 @@ public class FabricMainClient implements ClientModInitializer
     {
         HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "compass_hud"), this.compassHudLayer());
 
-        // Reset weather manager upon joining server
         ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> ClientCommon.leaveServerEvent());
         ClientPlayConnectionEvents.JOIN.register((_, _, _) -> ClientCommon.joinServerEvent());
         // Client packet registry
