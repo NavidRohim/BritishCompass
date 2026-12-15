@@ -1,6 +1,6 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.renderers;
 
-import me.brynview.navidrohim.BritishWeather;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.EntryAnimation;
@@ -9,7 +9,6 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.animations.Highlight
 import me.brynview.navidrohim.util.ColorHelper;
 import me.brynview.navidrohim.util.MathHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -255,7 +254,7 @@ public class EntryRenderer<T extends AbstractEntry>
         return displayableMarker;
     }
 
-    public void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
+    protected void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
     {
         drawMarker(guiGraphicsExtractor, context, screenX, screenYRow - 1);
         if (shouldTakePriority())
@@ -268,7 +267,7 @@ public class EntryRenderer<T extends AbstractEntry>
 
     private void drawDebug(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
     {
-        if (BritishWeather.getConfig().debug() && shouldTakePriority())
+        if (BritishCompass.getConfig().debug() && shouldTakePriority())
         {
             guiGraphicsExtractor.centeredText(context.font, this.owner.debugString(), screenX, context.getYRowOnCompass(screenYRow + 2), renderColour);
         }
@@ -293,7 +292,7 @@ public class EntryRenderer<T extends AbstractEntry>
         pose.translate(centeredX, y);
         pose.scale(scale, scale);
 
-        if (shouldTakePriority() && BritishWeather.getConfig().shouldShowPinBackground() && owner.getSettings().shouldShowBackground())
+        if (shouldTakePriority() && BritishCompass.getConfig().shouldShowPinBackground() && owner.getSettings().shouldShowBackground())
         {
             drawBackground(guiGraphicsExtractor, 0, 0, markerWidth);
         }

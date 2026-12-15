@@ -1,6 +1,7 @@
 package me.brynview.navidrohim.client.screen.pin;
 
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.OptionWrapper;
 import me.brynview.navidrohim.client.screen.elements.DummyPin;
 import me.brynview.navidrohim.util.GeneralUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -50,10 +51,10 @@ public class PinSettingsScreen extends Screen implements DummyPin
         LinearLayout menuLayout = LinearLayout.horizontal().spacing(5);
         GridLayout optionsGrid = new GridLayout().spacing(5);
 
-        List<EntrySettings.OptionWrapper<Boolean>> optionWrapperList = this.settings.getOptions();
+        List<OptionWrapper<Boolean>> optionWrapperList = this.settings.getOptions();
         for (int i = 0; i < optionWrapperList.size(); i++)
         {
-            EntrySettings.OptionWrapper<Boolean> optionWrapper = optionWrapperList.get(i);
+            OptionWrapper<Boolean> optionWrapper = optionWrapperList.get(i);
             Checkbox cbTest = Checkbox.builder(optionWrapper.getOptionDisplayName(), font)
                     .onValueChange((_, v) -> optionWrapper.setValue(v))
                     .tooltip(optionWrapper.getOptionDescription())

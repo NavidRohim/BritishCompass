@@ -1,59 +1,17 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl;
+package me.brynview.navidrohim.client.hud.compass.entry.impl.settings;
 
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import me.brynview.navidrohim.BritishWeather;
-import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.network.chat.Component;
+import me.brynview.navidrohim.BritishCompass;
+import me.brynview.navidrohim.Constants;
 import net.minecraft.world.phys.Vec2;
 
 import java.util.List;
 
 public class EntrySettings
 {
-    public static class OptionWrapper<T>
-    {
-        private T value;
-        private final Tooltip optionDescription;
-        private final Component optionDescriptionComponent;
-        private final Component optionDisplayName;
-
-        public OptionWrapper(T value, String optionName)
-        {
-            this.value = value;
-            this.optionDescriptionComponent = Component.translatable("br.pin_options." + optionName + ".description");
-            this.optionDisplayName = Component.translatable("br.pin_options." + optionName + ".name");
-            this.optionDescription = Tooltip.create(optionDescriptionComponent);
-        }
-
-        public T getValue()
-        {
-            return value;
-        }
-
-        public void setValue(T value)
-        {
-            this.value = value;
-        }
-
-        public Tooltip getOptionDescription()
-        {
-            return optionDescription;
-        }
-
-        public Component getOptionDescriptionComponent()
-        {
-            return optionDescriptionComponent;
-        }
-
-        public Component getOptionDisplayName()
-        {
-            return optionDisplayName;
-        }
-
-    }
 
     public static final EntrySettings ABSOLUTE_DEFAULTS = defaults();
 
@@ -96,13 +54,13 @@ public class EntrySettings
     {
     }
 
-    private final OptionWrapper<Boolean> isPersistent = new OptionWrapper<>(PERSISTENT_DEFAULT, "persistent");
-    private final OptionWrapper<Boolean> showBackground = new OptionWrapper<>(SHOW_BACKGROUND_DEFAULT, "show_background");
-    private final OptionWrapper<Boolean> disappearWhenOOB = new OptionWrapper<>(SHOULD_DISAPPEAR_OOB, "disappear_when_oob");
-    private final OptionWrapper<Boolean> showDistance = new OptionWrapper<>(SHOW_DISTANCE_DEFAULT, "show_info");
-    private final OptionWrapper<Boolean> showShadow = new OptionWrapper<>(SHOW_SHADOWS_DEFAULT, "show_shadow");
-    private final OptionWrapper<Boolean> onlyInSearchScreen = new OptionWrapper<>(ONLY_SHOW_IN_PIN_SEARCH, "only_in_search_screen");
-    private final OptionWrapper<Boolean> shouldSnapToAxis = new OptionWrapper<>(SHOULD_SNAP_TO_AXIS, "should_snap_to_axis");
+    private final OptionWrapper<Boolean> isPersistent = OptionWrapper.pinOptionWrapper(PERSISTENT_DEFAULT, "persistent");
+    private final OptionWrapper<Boolean> showBackground = OptionWrapper.pinOptionWrapper(SHOW_BACKGROUND_DEFAULT, "show_background");
+    private final OptionWrapper<Boolean> disappearWhenOOB = OptionWrapper.pinOptionWrapper(SHOULD_DISAPPEAR_OOB, "disappear_when_oob");
+    private final OptionWrapper<Boolean> showDistance = OptionWrapper.pinOptionWrapper(SHOW_DISTANCE_DEFAULT, "show_info");
+    private final OptionWrapper<Boolean> showShadow = OptionWrapper.pinOptionWrapper(SHOW_SHADOWS_DEFAULT, "show_shadow");
+    private final OptionWrapper<Boolean> onlyInSearchScreen = OptionWrapper.pinOptionWrapper(ONLY_SHOW_IN_PIN_SEARCH, "only_in_search_screen");
+    private final OptionWrapper<Boolean> shouldSnapToAxis = OptionWrapper.pinOptionWrapper(SHOULD_SNAP_TO_AXIS, "should_snap_to_axis");
     private Vec2 axis = DEFAULT_AXIS;
 
     private final List<OptionWrapper<Boolean>> OPTIONS = List.of(isPersistent, showBackground, disappearWhenOOB, showDistance, showShadow, onlyInSearchScreen, shouldSnapToAxis);
@@ -224,11 +182,12 @@ public class EntrySettings
 
     public static EntrySettings configuredDefaults()
     {
-        return BritishWeather.getConfig().getDefaultPinSettings();
+        return BritishCompass.getConfig().getDefaultPinSettings();
     }
 
     public JsonObject encodeForConfig()
     {
+        this.axis = new Vec2(0, 0);
         return CODEC.encodeStart(JsonOps.INSTANCE, this).getOrThrow().getAsJsonObject();
     }
 

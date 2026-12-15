@@ -1,14 +1,17 @@
 package me.brynview.navidrohim.common;
 
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
+
+import java.util.HashMap;
 
 /*
 Default config that will be used if YACL is not installed.
 Values in this config cannot be changed as there is no interface to do so.
  */
-public class DefaultConfig implements CommonConfig
+public class DefaultConfig implements ConfigGetter
 {
 
     public DefaultConfig()
@@ -77,6 +80,12 @@ public class DefaultConfig implements CommonConfig
     public EntrySettings getDefaultPinSettings()
     {
         return EntrySettings.ABSOLUTE_DEFAULTS;
+    }
+
+    @Override
+    public HashMap<String, GroupSettings> getAllGroupSettings()
+    {
+        return new HashMap<>();
     }
 
     @Override

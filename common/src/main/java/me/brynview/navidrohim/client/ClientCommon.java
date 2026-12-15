@@ -1,9 +1,12 @@
 package me.brynview.navidrohim.client;
 
 import com.mojang.serialization.Codec;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
+import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
+import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.JMWaypointGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.VehicleEntryGroup;
@@ -11,6 +14,7 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.DeathPin;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.TimedPin;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import me.brynview.navidrohim.platform.Services;
 import net.minecraft.client.player.LocalPlayer;
@@ -22,6 +26,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class ClientCommon
 {
@@ -52,6 +59,13 @@ public class ClientCommon
         if (Services.PLATFORM.isModLoaded(Constants.JM_MOD_ID))
         {
             EntryManager.addEntryGroup(new JMWaypointGroup(null));
+        }
+
+        HashMap<String, GroupSettings> groups = BritishCompass.getConfig().getAllGroupSettings();
+        for (Map.Entry<String, AbstractEntryGroup<? extends AbstractEntry>> stringAbstractEntryGroupEntry : EntryManager.getAllGroups().entrySet())
+        {
+            GroupSettings persistentGroupSettings = groups.computeIfAbsent(stringAbstractEntryGroupEntry.getValue().getType(), _ -> new GroupSettings());
+            stringAbstractEntryGroupEntry.getValue().setSettings(persistentGroupSettings);
         }
     }
 

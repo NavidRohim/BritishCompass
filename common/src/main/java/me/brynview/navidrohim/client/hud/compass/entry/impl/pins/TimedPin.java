@@ -3,7 +3,7 @@ package me.brynview.navidrohim.client.hud.compass.entry.impl.pins;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.brynview.navidrohim.client.hud.compass.entry.TimeKeeper;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.nbt.NbtOps;

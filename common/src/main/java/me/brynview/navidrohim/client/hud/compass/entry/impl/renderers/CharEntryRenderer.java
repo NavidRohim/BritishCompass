@@ -1,6 +1,6 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.renderers;
 
-import me.brynview.navidrohim.BritishWeather;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.util.GeneralUtils;
@@ -29,7 +29,7 @@ public class CharEntryRenderer extends EntryRenderer<AbstractEntry>
         int renderX = MathHelper.centerWidthAroundX(charWidth, x) + 1;
         int renderY = context.getYRowOnCompass(yRow) - 1;
 
-        if (shouldTakePriority() && BritishWeather.getConfig().shouldShowPinBackground())
+        if (shouldTakePriority() && BritishCompass.getConfig().shouldShowPinBackground())
         {
             guiGraphicsExtractor.fill(renderX - 2, renderY - 2, renderX + charWidth + 2, renderY + mc.font.lineHeight, backgroundColour);
             guiGraphicsExtractor.outline(renderX - 3, renderY - 3, charWidth + 5, mc.font.lineHeight + 4, renderColour);

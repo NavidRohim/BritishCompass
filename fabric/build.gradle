@@ -32,6 +32,9 @@ dependencies {
 
     implementation("com.terraformersmc:modmenu:${modmenu_version}")
     implementation("dev.isxander:yet-another-config-lib:${yacl_version}-fabric")
+    implementation("dev.isxander:controlify:4.1.0+mc26.4") {
+        capabilities { requireCapability("dev.isxander:controlify-fabric") }
+    }
 
     compileOnlyApi("info.journeymap:journeymap-api-fabric:$project.journeymap_api_version")
     runtimeOnly("me.djtheredstoner:DevAuth-fabric:1.2.2")

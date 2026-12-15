@@ -1,8 +1,8 @@
 package me.brynview.navidrohim.client.screen.elements;
 
-import me.brynview.navidrohim.BritishWeather;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.hud.compass.Compass;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
 import me.brynview.navidrohim.util.ColorHelper;
 import net.minecraft.client.Minecraft;
@@ -26,7 +26,7 @@ public interface DummyPin
         if (drawCompass)
         {
             int scaledWidth = mc.getWindow().getGuiScaledWidth();
-            int cw = (int) (((float) BritishWeather.getConfig().getCompassSize() / 100f) * (float) scaledWidth);
+            int cw = (int) (((float) BritishCompass.getConfig().getCompassSize() / 100f) * (float) scaledWidth);
             compass.draw(guiGraphicsExtractor, cw, scaledWidth / 2, y, false, false);
         }
 

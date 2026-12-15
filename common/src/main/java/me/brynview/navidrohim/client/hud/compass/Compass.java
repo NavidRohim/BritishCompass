@@ -1,9 +1,9 @@
 package me.brynview.navidrohim.client.hud.compass;
 
-import me.brynview.navidrohim.BritishWeather;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
@@ -272,7 +272,7 @@ public class Compass
         final LocalPlayer player = mc.player;
         Screen currentScreen = mc.gui.screen();
 
-        if (player == null || !BritishWeather.getConfig().shouldRenderCompass())
+        if (player == null || !BritishCompass.getConfig().shouldRenderCompass())
         {
             return;
         }
@@ -299,7 +299,7 @@ public class Compass
             }
 
             // Draw all living entities
-            if (BritishWeather.getConfig().shouldShowEntitiesOnCompass())
+            if (BritishCompass.getConfig().shouldShowEntitiesOnCompass())
             {
                 drawEntities(guiGraphics);
             }
@@ -325,7 +325,7 @@ public class Compass
             drawEntries(guiGraphics, player);
             drawElytraSpeed(guiGraphics);
 
-            if (BritishWeather.getConfig().shouldShowKeyHelper() && currentScreen == null)
+            if (BritishCompass.getConfig().shouldShowKeyHelper() && currentScreen == null)
             {
                 KeyHandler.extractKeyHelper(guiGraphics, context.font, KeyHandler.HOTBAR_WIDTH_HEIGHT_WITH_SPACING);
             }
@@ -362,7 +362,7 @@ public class Compass
 
     private void drawHeading(GuiGraphicsExtractor guiGraphics)
     {
-        if (BritishWeather.getConfig().shouldRenderHeading())
+        if (BritishCompass.getConfig().shouldRenderHeading())
         {
             String friendlyDeg = context.getActualDegreesFromYaw(); // Number from 0 to 360
             guiGraphics.text(mc.font, friendlyDeg, context.centerStringAroundX(friendlyDeg, context.centerX), context.getYRowOnCompass(1), ColorHelper.CENTER_COLOR, false);
@@ -431,7 +431,7 @@ public class Compass
                 // Distance form entity. Used for the icon opacity. Further away, more transparent. Closer, more opaque
                 int distanceFromEntity = (int) context.playerPosition.distanceTo(entityPosLerp);
                 // SCALE_MAX is the maximum value iconScale can be. Cannot be over 255 because 255 is white.
-                int iconScale = ColorHelper.getOpacity(BritishWeather.getConfig().entityDetectionDistance(), distanceFromEntity, true);
+                int iconScale = ColorHelper.getOpacity(BritishCompass.getConfig().entityDetectionDistance(), distanceFromEntity, true);
                 ColorHelper.ColourAndShadow livingEntity = ColorHelper.getColourForEntity(entity, context.player, iconScale); // Colour entity will be on the compass.
 
                 // Entity x offset on screen. ex will be MAX_VALUE if the entity is off-screen.
@@ -455,7 +455,7 @@ public class Compass
 
     private void tickAndRenderGroup(GuiGraphicsExtractor guiGraphicsExtractor, AbstractEntryGroup<? extends AbstractEntry> group, LocalPlayer player)
     {
-        if (group.isBuiltIn() && !BritishWeather.getConfig().shouldShowBuiltinObjectives())
+        if ((group.isBuiltIn() && !BritishCompass.getConfig().shouldShowBuiltinObjectives()) || !group.getSettings().enabled.getValue())
         {
             return;
         }
@@ -590,16 +590,16 @@ public class Compass
 
     public void tick(@NotNull LocalPlayer player)
     {
-        if (!BritishWeather.getConfig().shouldRenderCompass())
+        if (!BritishCompass.getConfig().shouldRenderCompass())
         {
             return;
         }
 
         if (zoomAlertTick % 20 == 0 && context != null)
         {
-            if (BritishWeather.getConfig().shouldShowEntitiesOnCompass())
+            if (BritishCompass.getConfig().shouldShowEntitiesOnCompass())
             {
-                entitiesNearPlayer = GeneralUtils.getEntitiesInView(player, LivingEntity.class, context.partialTicks, BritishWeather.getConfig().entityDetectionDistance());
+                entitiesNearPlayer = GeneralUtils.getEntitiesInView(player, LivingEntity.class, context.partialTicks, BritishCompass.getConfig().entityDetectionDistance());
             } else {
                 entitiesNearPlayer.clear();
             }

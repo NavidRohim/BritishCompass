@@ -1,7 +1,7 @@
 package me.brynview.navidrohim.client.screen.pin;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import me.brynview.navidrohim.BritishWeather;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
@@ -109,7 +109,7 @@ public class PinSearchScreen extends Screen
     private static final int VERTICAL_SLOT_SPACING = 2; // 2px for top and bottom. Total is 4px.
     private static final int SLOT_HEIGHT = Constants.LINE_HEIGHT + VERTICAL_SLOT_SPACING;
 
-    private SortingMethods sortingMethod = BritishWeather.getConfig().getDefaultSortingMethod();
+    private SortingMethods sortingMethod = BritishCompass.getConfig().getDefaultSortingMethod();
     private StyledEditBox searchBox;
     private @Nullable SpriteIconButton editButton;
     private @Nullable AbstractEntry selectedEntryOld;
@@ -440,7 +440,7 @@ public class PinSearchScreen extends Screen
                     lookAt(selectedEntry);
                 }
 
-                if (BritishWeather.getConfig().debug())
+                if (BritishCompass.getConfig().debug())
                 {
                     graphics.centeredText(minecraft.font, "%.2f".formatted(selectedAnimationProgress), xForHint + searchBox.getWidth(), (int) y, WHITE);
                 }

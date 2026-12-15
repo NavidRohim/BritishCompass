@@ -4,12 +4,8 @@ import me.brynview.navidrohim.common.DefaultConfig;
 import me.brynview.navidrohim.common.config.FabricConfig;
 import me.brynview.navidrohim.common.config.FabricConfigSerializer;
 import me.brynview.navidrohim.platform.Services;
-import me.brynview.navidrohim.common.CommonConfig;
+import me.brynview.navidrohim.common.ConfigGetter;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 
 public class FabricMain implements ModInitializer {
 
@@ -17,13 +13,13 @@ public class FabricMain implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        CommonConfig configToUse = initConfig();
+        ConfigGetter configToUse = initConfig();
 
         // events
-        BritishWeather.init(configToUse);
+        BritishCompass.init(configToUse);
     }
 
-    private CommonConfig initConfig()
+    private ConfigGetter initConfig()
     {
         if (Services.PLATFORM.isModLoaded(Constants.YACL_MOD_ID))
         {

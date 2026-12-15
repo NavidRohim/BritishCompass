@@ -1,14 +1,20 @@
 package me.brynview.navidrohim.client.hud.compass.entry.entry;
 
+import com.mojang.serialization.Codec;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.TickableAndExpirable;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import org.apache.commons.lang3.NotImplementedException;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -23,10 +29,21 @@ public abstract class AbstractEntryGroup<T extends AbstractEntry> implements Tic
     private final String level;
     private final List<T> entries = new ArrayList<>();
     private final List<T> pendingRemoved = new ArrayList<>();
+    protected GroupSettings settings;
 
     public AbstractEntryGroup(@Nullable ResourceKey<Level> level)
     {
         this.level = level != null ? level.identifier().toString() : "all";
+    }
+
+    public void setSettings(GroupSettings settings)
+    {
+        this.settings = settings;
+    }
+
+    public GroupSettings getSettings()
+    {
+        return settings;
     }
 
     public List<T> getEntries()
@@ -69,5 +86,25 @@ public abstract class AbstractEntryGroup<T extends AbstractEntry> implements Tic
     public String getLevel()
     {
         return level;
+    }
+
+    public Component groupName()
+    {
+        return Component.translatable("br.smart_groups." + getType() + ".name");
+    }
+
+    public Component groupDescription()
+    {
+        return Component.translatable("br.smart_groups." + getType() + ".description");
+    }
+
+    public boolean configurableInConfig()
+    {
+        return false;
+    }
+
+    public Codec<GroupSettings> getSettingsCodec()
+    {
+        return GroupSettings.CODEC;
     }
 }

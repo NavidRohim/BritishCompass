@@ -1,12 +1,15 @@
 package me.brynview.navidrohim.common;
 
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
+
+import java.util.HashMap;
 
 /*
 Any new mod loaders should implement this
  */
-public interface CommonConfig
+public interface ConfigGetter
 {
     boolean debug();
 
@@ -30,5 +33,8 @@ public interface CommonConfig
 
     EntrySettings getDefaultPinSettings();
 
+    HashMap<String, GroupSettings> getAllGroupSettings();
+
     PinSearchScreen.SortingMethods getDefaultSortingMethod();
+
 }

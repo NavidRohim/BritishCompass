@@ -39,7 +39,7 @@ public class Constants {
 
     public static void debug(String msg, Object... args)
     {
-        if (BritishWeather.getConfig().debug())
+        if (BritishCompass.getConfig().debug())
         {
             Constants.LOG.info(msg, args);
         }

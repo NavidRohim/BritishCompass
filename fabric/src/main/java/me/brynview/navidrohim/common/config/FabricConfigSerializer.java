@@ -54,5 +54,7 @@ public class FabricConfigSerializer
     @SerialEntry
     public static JsonObject defaultPinSettings = new JsonObject();
     @SerialEntry
+    public static JsonObject groupSettings = new JsonObject();
+    @SerialEntry
     public static PinSearchScreen.SortingMethods defaultSortingMethod = PinSearchScreen.SortingMethods.ALPHABETIC;
 }

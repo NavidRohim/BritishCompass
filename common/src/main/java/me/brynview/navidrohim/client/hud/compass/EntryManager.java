@@ -3,14 +3,17 @@ package me.brynview.navidrohim.client.hud.compass;
 import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.entry.TimeKeeper;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.DimensionTime;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.RealTime;
+import me.brynview.navidrohim.common.ConfigGetter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.nbt.*;
@@ -43,7 +46,7 @@ public class EntryManager
     // Internal map of all entries and group entries. This is messy and should be changed somehow, but I don't know to what.
     private static final HashMap<String, AbstractEntry> PROVIDERS = new HashMap<>();
     private static final HashMap<String, HashMap<String, AbstractEntry>> PROVIDERS_DIMENSION_SORTED = new HashMap<>();
-    private static final Set<AbstractEntryGroup<?>> PROVIDER_GROUPS = Sets.newHashSet(); // Only one type of group entry can appear at once
+    private static final HashMap<String, AbstractEntryGroup<?>> PROVIDER_GROUPS = new HashMap<>(); // Only one type of group entry can appear at once
     private static final HashMap<String, Set<AbstractEntryGroup<? extends AbstractEntry>>> PROVIDER_GROUPS_DIMENSION_SORTED = new HashMap<>();
 
 
@@ -178,10 +181,10 @@ public class EntryManager
         PROVIDERS.values().forEach((p) -> p.tick(player));
 
         // check provider groups
-        PROVIDER_GROUPS.removeIf(AbstractEntryGroup::hasExpired);
+        PROVIDER_GROUPS.values().removeIf(AbstractEntryGroup::hasExpired);
         PROVIDER_GROUPS_DIMENSION_SORTED.forEach((_, innerSet) -> innerSet.removeIf(AbstractEntryGroup::hasExpired));
 
-        PROVIDER_GROUPS.forEach((pg) -> pg.tick(player));
+        PROVIDER_GROUPS.values().forEach((pg) -> pg.tick(player));
     }
 
     public static Collection<? extends AbstractEntry> getAllEntries()
@@ -202,6 +205,11 @@ public class EntryManager
     public static Set<AbstractEntryGroup<? extends AbstractEntry>> getEntryGroupsInAll()
     {
         return PROVIDER_GROUPS_DIMENSION_SORTED.computeIfAbsent("all",  _ -> new HashSet<>());
+    }
+
+    public static HashMap<String, AbstractEntryGroup<? extends AbstractEntry>> getAllGroups()
+    {
+        return PROVIDER_GROUPS;
     }
 
     public static void addEntry(AbstractEntry entry)
@@ -232,7 +240,7 @@ public class EntryManager
          */
     public static void addEntryGroup(AbstractEntryGroup<?> group)
     {
-        PROVIDER_GROUPS.add(group);
+        PROVIDER_GROUPS.put(group.getType(), group);
         PROVIDER_GROUPS_DIMENSION_SORTED.computeIfAbsent(group.getLevel(), _ -> new HashSet<>()).add(group);
     }
 
@@ -243,7 +251,7 @@ public class EntryManager
     public static void stopTickAll(@NotNull LocalPlayer player)
     {
         PROVIDERS.values().forEach((p) -> p.endTick(player));
-        PROVIDER_GROUPS.forEach((pg) -> pg.endTick(player));
+        PROVIDER_GROUPS.values().forEach((pg) -> pg.endTick(player));
     }
 
     public static void clear()
@@ -251,7 +259,7 @@ public class EntryManager
         PROVIDERS.clear();
         PROVIDERS_DIMENSION_SORTED.forEach((_, subMap) -> subMap.clear());
 
-        PROVIDER_GROUPS.removeIf((g) -> !g.isBuiltIn());
+        PROVIDER_GROUPS.values().removeIf((g) -> !g.isBuiltIn());
         PROVIDER_GROUPS_DIMENSION_SORTED.forEach((_, subSet) -> subSet.removeIf((g) -> !g.isBuiltIn()));
     }
 

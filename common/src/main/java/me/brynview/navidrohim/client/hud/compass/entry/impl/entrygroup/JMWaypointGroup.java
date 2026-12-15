@@ -5,13 +5,14 @@ import journeymap.api.v2.common.waypoint.Waypoint;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
 import me.brynview.navidrohim.platform.Services;
 import me.brynview.navidrohim.util.MathHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -20,6 +21,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.WaypointEntry>
 {
+    private static final int WAYPOINT_BLIT_SIZE = 8;
+
     public static final class WaypointEntry extends AbstractEntry
     {
         private final Waypoint waypoint;
@@ -37,24 +40,29 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
                 guiGraphicsExtractor.blit(
                         GuiPipeline.OPAQUE_TEXTURED_BACKGROUND,
                         waypoint.getIconIdentifier(),
-                        MathHelper.centerWidthAroundX(12, screenX), compassRenderContext.getYRowOnCompass(screenYRow) - 2,
+                        MathHelper.centerWidthAroundX(WAYPOINT_BLIT_SIZE, screenX), compassRenderContext.getYRowOnCompass(screenYRow),
                         0, 0,
-                        12, 12,
-                        12, 12,
-                        waypoint.getColor()
+                        WAYPOINT_BLIT_SIZE, WAYPOINT_BLIT_SIZE,
+                        WAYPOINT_BLIT_SIZE, WAYPOINT_BLIT_SIZE,
+                        waypoint.getBeaconColor()
                 );
+            }
+
+            @Override
+            public boolean shouldTakePriority()
+            {
+                return true;
             }
         }
 
         public static final EntrySettings settings = new EntrySettings()
                 .setShowBackground(false)
-                .setShowDistance(true)
                 .setShadow(true)
                 .setPersistent(false);
 
         public WaypointEntry(Waypoint waypoint, String level)
         {
-            super(new Vec3(waypoint.getX(), waypoint.getY(), waypoint.getZ()), level, waypoint.getName(), waypoint.getColor(), settings);
+            super(new Vec3(waypoint.getX(), waypoint.getY(), waypoint.getZ()), level, waypoint.getName(), waypoint.getBeaconColor(), settings);
             this.waypoint = waypoint;
             this.renderer = new WaypointEntryRenderer(this);
         }
@@ -66,18 +74,16 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
         }
     }
 
-    private final IClientAPI api;
-
     public JMWaypointGroup(@Nullable ResourceKey<Level> level)
     {
         super(level);
-        this.api = Services.PLATFORM.getJourneyMapIntegration();
     }
 
     @Override
     public void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context)
     {
-        for (Waypoint waypoint : this.api.getAllWaypoints(player.level().dimension()))
+        IClientAPI api = Services.PLATFORM.getJourneyMapIntegration();
+        for (Waypoint waypoint : api.getAllWaypoints(player.level().dimension()))
         {
             this.addEntry(new WaypointEntry(waypoint, getLevel()));
         }
@@ -94,5 +100,17 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
     public boolean isBuiltIn()
     {
         return true;
+    }
+
+    @Override
+    public boolean configurableInConfig()
+    {
+        return true;
+    }
+
+    @Override
+    public String getType()
+    {
+        return "waypoint_group";
     }
 }

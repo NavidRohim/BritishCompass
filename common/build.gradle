@@ -17,6 +17,10 @@ repositories {
         name = "New JourneyMap Maven"
         url = 'https://maven.blamejared.com'
     }
+    maven {
+        url = "https://maven.isxander.dev/releases"
+    }
+
 }
 
 dependencies {

@@ -1,13 +1,21 @@
 package me.brynview.navidrohim.common.config;
 
 import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.EntryManager;
+import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
-import me.brynview.navidrohim.common.CommonConfig;
+import me.brynview.navidrohim.common.ConfigGetter;
+import org.jetbrains.annotations.Nullable;
 
-public class FabricConfig implements CommonConfig
+import java.util.Collections;
+import java.util.HashMap;
+
+public class FabricConfig implements ConfigGetter
 {
     @Override
     public boolean debug()
@@ -81,6 +89,33 @@ public class FabricConfig implements CommonConfig
         return EntrySettings.CODEC.parse(JsonOps.INSTANCE, savedSettings)
                 .resultOrPartial(error -> Constants.LOG.warn("Invalid default pin settings: {}", error))
                 .orElseGet(EntrySettings::defaults);
+    }
+
+    @Override
+    public HashMap<String, GroupSettings> getAllGroupSettings()
+    {
+        JsonObject savedGroupSettings = FabricConfigSerializer.groupSettings;
+        HashMap<String, GroupSettings> groupSettings = new HashMap<>();
+
+        if (savedGroupSettings == null || savedGroupSettings.isEmpty())
+        {
+            return groupSettings;
+        }
+
+        savedGroupSettings.entrySet().forEach(entry ->
+        {
+            @Nullable AbstractEntryGroup<?> entryGroup = EntryManager.getAllGroups().getOrDefault(entry.getKey(), null);
+            if (entryGroup != null && entryGroup.configurableInConfig())
+            {
+                Codec<GroupSettings> settingsCodec = entryGroup.getSettingsCodec();
+                GroupSettings instanceFromConfig = settingsCodec.parse(JsonOps.INSTANCE, entry.getValue()).getOrThrow();
+                groupSettings.put(entry.getKey(), instanceFromConfig);
+            } else if (entryGroup == null) {
+                Constants.LOG.info("Smart group \"{}\" is within config, but no equivalent class is found! Maybe an outdated version.", entry.getKey());
+            }
+        });
+
+        return groupSettings;
     }
 
     @Override
