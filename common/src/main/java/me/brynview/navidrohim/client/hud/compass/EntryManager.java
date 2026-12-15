@@ -53,23 +53,30 @@ public class EntryManager
     /*
     Get the current NBT entry cache. Will be the name of the world without spaces if singleplayer, IP of the server if multiplayer.
      */
+    private static void ensurePathExistence(File path)
+    {
+        if (!path.exists() && !path.isDirectory())
+        {
+            boolean creationSuccess = path.mkdirs();
+            if (!creationSuccess)
+            {
+                Constants.LOG.error("Unable to create directory: {}", path);
+            }
+        }
+    }
     public static Path getCurrentPath()
     {
         Minecraft mc = Minecraft.getInstance();
         File path = new File(PATH);
 
-        if (!path.isDirectory())
-        {
-            boolean success = path.mkdirs();
-            if (!success)
-            {
-                throw new RuntimeException("Could not create data path for persistent pins.");
-            }
-        }
+        ensurePathExistence(path);
 
         Path nbtPath;
         if (mc.hasSingleplayerServer())
         {
+            nbtPath = Path.of(mc.getSingleplayerServer().getWorldPath(LevelResource.DATA) + "/%s/".formatted(Constants.MOD_ID));
+            ensurePathExistence(nbtPath.toFile());
+
             nbtPath = Path.of(mc.getSingleplayerServer().getWorldPath(LevelResource.DATA) + "/%s/pins.nbt".formatted(Constants.MOD_ID));
         } else {
             nbtPath = Path.of(PATH + "%s.nbt".formatted(mc.getCurrentServer().ip));
@@ -166,6 +173,7 @@ public class EntryManager
         } catch (IOException e)
         {
             Constants.LOG.error("Could not save pins to persistent storage. Error: {}", e.getMessage());
+            e.printStackTrace();
         }
     }
 
