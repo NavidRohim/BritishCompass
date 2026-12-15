@@ -44,7 +44,7 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
                         0, 0,
                         WAYPOINT_BLIT_SIZE, WAYPOINT_BLIT_SIZE,
                         WAYPOINT_BLIT_SIZE, WAYPOINT_BLIT_SIZE,
-                        waypoint.getBeaconColor()
+                        waypoint.getIconColor()
                 );
             }
 
@@ -62,7 +62,7 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
 
         public WaypointEntry(Waypoint waypoint, String level)
         {
-            super(new Vec3(waypoint.getX(), waypoint.getY(), waypoint.getZ()), level, waypoint.getName(), waypoint.getBeaconColor(), settings);
+            super(new Vec3(waypoint.getX(), waypoint.getY(), waypoint.getZ()), level, waypoint.getName(), waypoint.getIconColor(), settings);
             this.waypoint = waypoint;
             this.renderer = new WaypointEntryRenderer(this);
         }
