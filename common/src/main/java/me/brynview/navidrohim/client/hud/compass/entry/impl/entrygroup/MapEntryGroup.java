@@ -8,6 +8,7 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettin
 import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.util.ColorHelper;
 import me.brynview.navidrohim.util.GeneralUtils;
 import net.minecraft.client.Minecraft;
@@ -35,14 +36,14 @@ Entry group for each map in a players inventory.
 For each explorer / abandoned camp map, an entry will be added to the compass so the player can go there
 without having to hold the map out.
  */
-public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry>
+public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry, GroupSettings>
 {
     private static final String MARKER = "POI";
     private final TextureAtlas atlas;
 
     public MapEntryGroup(ResourceKey<Level> level)
     {
-        super(level);
+        super(level, GroupSettings.CODEC, new GroupSettings());
 
         // This constructor is called inside static init block, so I thought getInstance() or getAtlasManager() would fail because they are called too early.
         // But this class must be loaded later or something?

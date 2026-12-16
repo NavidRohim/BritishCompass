@@ -12,7 +12,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /*
 Same as PinEntry but timed.
@@ -28,16 +30,22 @@ public class TimedPin extends PinEntry
                     Codec.INT.fieldOf("colour").forGetter(PinEntry::getHighlightColor),
                     EntrySettings.CODEC.fieldOf("settings").forGetter(PinEntry::getSettings),
                     TrackedJourney.CODEC.optionalFieldOf("tracked", TrackedJourney.none()).forGetter(PinEntry::getJourney),
+                    Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("customData", new HashMap<>()).forGetter(TimedPin::getCustomData),
                     TimeKeeper.CODEC.fieldOf("timeKeeper").forGetter(TimedPin::getTimeMethod)
             ).apply(instance, TimedPin::new)
     );
 
     protected @NotNull TimeKeeper timeMethod;
 
-    public TimedPin(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney trackedJourney, @NonNull TimeKeeper timeKeeper)
+    public TimedPin(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney trackedJourney, Map<String, String> customData, @NonNull TimeKeeper timeKeeper)
     {
-        super(marker, level, position, colour, settings, trackedJourney);
+        super(marker, level, position, colour, settings, trackedJourney, customData);
         this.timeMethod = timeKeeper;
+    }
+
+    public TimedPin(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney tracked, @NonNull TimeKeeper timeKeeper)
+    {
+        this(marker, level, position, colour, settings, tracked, new HashMap<>(), timeKeeper);
     }
 
     @Override

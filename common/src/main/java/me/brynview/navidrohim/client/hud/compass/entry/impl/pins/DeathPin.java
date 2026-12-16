@@ -15,6 +15,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 /*
@@ -25,7 +27,7 @@ public final class DeathPin extends TimedPin
 {
     public static final String PIN_ID = "death_pin";
 
-    public static final Codec<TimedPin> CODEC = RecordCodecBuilder.create(instance ->
+    public static final Codec<DeathPin> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     Codec.STRING.fieldOf("marker").forGetter(PinEntry::getMarker),
                     Codec.STRING.fieldOf("level").forGetter(PinEntry::getLevel),
@@ -33,6 +35,7 @@ public final class DeathPin extends TimedPin
                     Codec.INT.fieldOf("colour").forGetter(PinEntry::getHighlightColor),
                     EntrySettings.CODEC.fieldOf("settings").forGetter(PinEntry::getSettings),
                     TrackedJourney.CODEC.optionalFieldOf("tracked", TrackedJourney.none()).forGetter(PinEntry::getJourney),
+                    Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("customData", new HashMap<>()).forGetter(DeathPin::getCustomData),
                     TimeKeeper.CODEC.fieldOf("timeKeeper").forGetter(TimedPin::getTimeMethod)
             ).apply(instance, DeathPin::new)
     );
@@ -51,9 +54,9 @@ public final class DeathPin extends TimedPin
         this.renderer = new CharEntryRenderer(this);
     }
 
-    public DeathPin(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney trackedJourney, TimeKeeper timeKeeper)
+    public DeathPin(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney trackedJourney, Map<String, String> customData, TimeKeeper timeKeeper)
     {
-        super(marker, level, position, colour, settings, trackedJourney, timeKeeper);
+        super(marker, level, position, colour, settings, trackedJourney, customData, timeKeeper);
         this.deathpoint = BlockPos.containing(position);
         this.renderer = new CharEntryRenderer(this);
     }

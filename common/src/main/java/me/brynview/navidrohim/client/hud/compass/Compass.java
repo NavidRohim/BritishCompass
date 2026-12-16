@@ -5,6 +5,7 @@ import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
@@ -453,7 +454,7 @@ public class Compass
         }
     }
 
-    private void tickAndRenderGroup(GuiGraphicsExtractor guiGraphicsExtractor, AbstractEntryGroup<? extends AbstractEntry> group, LocalPlayer player)
+    private void tickAndRenderGroup(GuiGraphicsExtractor guiGraphicsExtractor, AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings> group, LocalPlayer player)
     {
         if ((group.isBuiltIn() && !BritishCompass.getConfig().shouldShowBuiltinObjectives()) || !group.getSettings().enabled.getValue())
         {
@@ -480,15 +481,15 @@ public class Compass
     private void drawEntries(GuiGraphicsExtractor guiGraphicsExtractor, LocalPlayer player)
     {
         // Draw entries inside of entry groups.
-        Set<AbstractEntryGroup<?>> groupsToCheck = EntryManager.getEntryGroupsInDimension(player.level().dimension());
-        Set<AbstractEntryGroup<?>> generalGroups = EntryManager.getEntryGroupsInAll();
+        Set<AbstractEntryGroup<?, ?>> groupsToCheck = EntryManager.getEntryGroupsInDimension(player.level().dimension());
+        Set<AbstractEntryGroup<?, ?>> generalGroups = EntryManager.getEntryGroupsInAll();
 
-        for (AbstractEntryGroup<?> generalGroup : generalGroups)
+        for (AbstractEntryGroup<?, ?> generalGroup : generalGroups)
         {
             tickAndRenderGroup(guiGraphicsExtractor, generalGroup, player);
         }
 
-        for (AbstractEntryGroup<?> group : groupsToCheck)
+        for (AbstractEntryGroup<?, ?> group : groupsToCheck)
         {
             tickAndRenderGroup(guiGraphicsExtractor, group, player);
         }
@@ -620,6 +621,7 @@ public class Compass
             }
 
             EntryManager.removeEntry(entry);
+            BritishCompass.getJMIntegration().removeWaypoint(entry);
 
             if (entry == highlightedEntry)
             {

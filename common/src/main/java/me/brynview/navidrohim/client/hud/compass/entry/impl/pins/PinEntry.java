@@ -12,6 +12,9 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class PinEntry extends AbstractEntry
 {
     public static final String PIN_ID = "pin";
@@ -22,15 +25,17 @@ public class PinEntry extends AbstractEntry
                     Vec3.CODEC.fieldOf("position").forGetter(PinEntry::getPosition),
                     Codec.INT.fieldOf("colour").forGetter(PinEntry::getHighlightColor),
                     EntrySettings.CODEC.fieldOf("settings").forGetter(PinEntry::getSettings),
-                    TrackedJourney.CODEC.optionalFieldOf("tracked", TrackedJourney.none()).forGetter(PinEntry::getJourney)
+                    TrackedJourney.CODEC.optionalFieldOf("tracked", TrackedJourney.none()).forGetter(PinEntry::getJourney),
+                    Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("customData", new HashMap<>()).forGetter(PinEntry::getCustomData)
+
             ).apply(instance, PinEntry::new)
     );
 
     public TrackedJourney trackedJourney;
 
-    public PinEntry(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney tracked)
+    public PinEntry(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney tracked, Map<String, String> customData)
     {
-        super(position, level, marker, colour, settings);
+        super(position, level, marker, colour, settings, customData);
         if (tracked.end == null)
         {
             tracked = TrackedJourney.empty();
@@ -38,6 +43,11 @@ public class PinEntry extends AbstractEntry
 
         this.trackedJourney = tracked;
         this.renderer = new EntryRenderer<>(this);
+    }
+
+    public PinEntry(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney tracked)
+    {
+        this(marker, level, position, colour, settings, tracked, new HashMap<>());
     }
 
     @Override

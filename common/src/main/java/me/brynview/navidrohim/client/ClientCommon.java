@@ -1,11 +1,12 @@
 package me.brynview.navidrohim.client;
 
+import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
+import journeymap.api.v2.client.event.MappingEvent;
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.JMWaypointGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapEntryGroup;
@@ -14,21 +15,16 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.DeathPin;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.TimedPin;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import me.brynview.navidrohim.platform.Services;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class ClientCommon
 {
@@ -40,6 +36,7 @@ public class ClientCommon
             Identifier.fromNamespaceAndPath(Constants.MOD_ID, "has_reached"),
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).build()
     );
+    public static JMWaypointGroup smartWaypointGroup;
 
     public static void init()
     {
@@ -56,17 +53,30 @@ public class ClientCommon
         EntryManager.addEntryGroup(new MapEntryGroup(Level.OVERWORLD));
         EntryManager.addEntryGroup(new VehicleEntryGroup(null));
 
-        if (Services.PLATFORM.isModLoaded(Constants.JM_MOD_ID))
+        if (Services.PLATFORM.isJMLoaded())
         {
-            EntryManager.addEntryGroup(new JMWaypointGroup(null));
+            smartWaypointGroup = new JMWaypointGroup(null);
+            EntryManager.addEntryGroup(smartWaypointGroup);
         }
 
-        HashMap<String, GroupSettings> groups = BritishCompass.getConfig().getAllGroupSettings();
-        for (Map.Entry<String, AbstractEntryGroup<? extends AbstractEntry>> stringAbstractEntryGroupEntry : EntryManager.getAllGroups().entrySet())
+        JsonObject savedSettings = BritishCompass.getConfig().getAllGroupSettings();
+        savedSettings.entrySet().forEach(entry ->
         {
-            GroupSettings persistentGroupSettings = groups.computeIfAbsent(stringAbstractEntryGroupEntry.getValue().getType(), _ -> new GroupSettings());
-            stringAbstractEntryGroupEntry.getValue().setSettings(persistentGroupSettings);
-        }
+            AbstractEntryGroup<?, ?> group = EntryManager.getAllGroups().get(entry.getKey());
+            if (group == null)
+            {
+                Constants.LOG.info("No registered smart group for saved settings '{}'", entry.getKey());
+            }
+            else if (group.configurableInConfig())
+            {
+                group.loadSettings(entry.getValue());
+            }
+        });
+    }
+
+    public static void mappingStart(MappingEvent ignored)
+    {
+        BritishCompass.getJMIntegration().refresh();
     }
 
     public static void tickClient(@NotNull LocalPlayer player)

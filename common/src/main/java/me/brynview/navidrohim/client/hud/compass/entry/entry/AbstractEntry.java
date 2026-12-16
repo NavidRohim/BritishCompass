@@ -1,5 +1,6 @@
 package me.brynview.navidrohim.client.hud.compass.entry.entry;
 
+import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.TickableAndExpirable;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
@@ -12,7 +13,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public abstract class AbstractEntry implements TickableAndExpirable, Comparable<AbstractEntry>
 {
@@ -24,6 +27,7 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
     protected Vec3 position; // Position of the entry in-game.
     protected final String level; // What dimension the entry was made in.
     protected final String entryId; // Unique entry ID. Not used for anything at the moment.
+    protected final Map<String, String> customData;
 
     protected static final Compass compass = Compass.getInstance();
 
@@ -35,8 +39,11 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
     public int defaultColour;
     public int distanceFromPlayer;
 
-    public AbstractEntry(Vec3 position, String level, String marker, int colour, EntrySettings settings)
+    public AbstractEntry(Vec3 position, String level, String marker, int colour, EntrySettings settings, Map<String, String> customData)
     {
+        // Make copy of customData, as the customData parsed here can be decoded from pin codec, which, provides Maps in the form of `SingletonImmutableBiMap`
+        // Which, as it states, are Immutable.
+        this.customData = new HashMap<>(customData);
         this.settings = settings;
         this.level = level;
         this.position = position;
@@ -55,6 +62,11 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
         this.setMarker(marker);
     }
 
+    public AbstractEntry(Vec3 position, String level, String marker, int colour, EntrySettings settings)
+    {
+        this(position, level, marker, colour, settings, new HashMap<>());
+    }
+
     public Vec3 getPosition()
     {
         return position;
@@ -70,8 +82,31 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
         return "X: %s Y: %s Z: %s".formatted((int) position.x, (int) position.y, (int) position.z);
     }
 
+    public String getCustomData(String key)
+    {
+        return customData.get(key);
+    }
+
+    public void setCustomData(String key, String value)
+    {
+        try
+        {
+            customData.put(key, value);
+        } catch (Throwable e)
+        {
+            Constants.LOG.warn("Failed to set custom data for key: {} error: {}", key, e.getMessage());
+        }
+    }
+
+    public final Map<String, String> getCustomData()
+    {
+        return customData;
+    }
+
+
     public String getLevel()
     {
+
         return level;
     }
 

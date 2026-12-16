@@ -1,10 +1,8 @@
 package me.brynview.navidrohim.common;
 
+import com.google.gson.JsonObject;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
-
-import java.util.HashMap;
 
 /*
 Any new mod loaders should implement this
@@ -33,7 +31,7 @@ public interface ConfigGetter
 
     EntrySettings getDefaultPinSettings();
 
-    HashMap<String, GroupSettings> getAllGroupSettings();
+    JsonObject getAllGroupSettings();
 
     PinSearchScreen.SortingMethods getDefaultSortingMethod();
 

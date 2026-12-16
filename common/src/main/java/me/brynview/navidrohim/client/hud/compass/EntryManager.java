@@ -1,8 +1,11 @@
 package me.brynview.navidrohim.client.hud.compass;
 
-import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import journeymap.api.v2.client.IClientAPI;
+import journeymap.api.v2.common.waypoint.Waypoint;
+import journeymap.api.v2.common.waypoint.WaypointFactory;
+import journeymap.api.v2.common.waypoint.WaypointGroup;
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.entry.TimeKeeper;
@@ -13,9 +16,11 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettin
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.DimensionTime;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.RealTime;
-import me.brynview.navidrohim.common.ConfigGetter;
+import me.brynview.navidrohim.client.integration.DefaultJMIntegration;
+import me.brynview.navidrohim.platform.Services;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -46,8 +51,8 @@ public class EntryManager
     // Internal map of all entries and group entries. This is messy and should be changed somehow, but I don't know to what.
     private static final HashMap<String, AbstractEntry> PROVIDERS = new HashMap<>();
     private static final HashMap<String, HashMap<String, AbstractEntry>> PROVIDERS_DIMENSION_SORTED = new HashMap<>();
-    private static final HashMap<String, AbstractEntryGroup<?>> PROVIDER_GROUPS = new HashMap<>(); // Only one type of group entry can appear at once
-    private static final HashMap<String, Set<AbstractEntryGroup<? extends AbstractEntry>>> PROVIDER_GROUPS_DIMENSION_SORTED = new HashMap<>();
+    private static final HashMap<String, AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings>> PROVIDER_GROUPS = new HashMap<>(); // Only one type of group entry can appear at once
+    private static final HashMap<String, Set<AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings>>> PROVIDER_GROUPS_DIMENSION_SORTED = new HashMap<>();
 
 
     /*
@@ -205,17 +210,17 @@ public class EntryManager
         return PROVIDERS_DIMENSION_SORTED.computeIfAbsent(key.identifier().toString(), _ -> new HashMap<>()).values();
     }
 
-    public static Set<AbstractEntryGroup<? extends AbstractEntry>> getEntryGroupsInDimension(ResourceKey<Level> key)
+    public static Set<AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings>> getEntryGroupsInDimension(ResourceKey<Level> key)
     {
         return PROVIDER_GROUPS_DIMENSION_SORTED.computeIfAbsent(key.identifier().toString(), _ -> new HashSet<>());
     }
 
-    public static Set<AbstractEntryGroup<? extends AbstractEntry>> getEntryGroupsInAll()
+    public static Set<AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings>> getEntryGroupsInAll()
     {
         return PROVIDER_GROUPS_DIMENSION_SORTED.computeIfAbsent("all",  _ -> new HashSet<>());
     }
 
-    public static HashMap<String, AbstractEntryGroup<? extends AbstractEntry>> getAllGroups()
+    public static HashMap<String, AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings>> getAllGroups()
     {
         return PROVIDER_GROUPS;
     }
@@ -246,7 +251,7 @@ public class EntryManager
     /*
         Adds an entry group
          */
-    public static void addEntryGroup(AbstractEntryGroup<?> group)
+    public static void addEntryGroup(AbstractEntryGroup<?, ?> group)
     {
         PROVIDER_GROUPS.put(group.getType(), group);
         PROVIDER_GROUPS_DIMENSION_SORTED.computeIfAbsent(group.getLevel(), _ -> new HashSet<>()).add(group);

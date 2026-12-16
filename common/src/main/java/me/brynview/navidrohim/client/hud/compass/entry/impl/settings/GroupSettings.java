@@ -1,14 +1,11 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.settings;
 
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
-import org.apache.commons.lang3.NotImplementedException;
 
 import java.util.List;
 
@@ -50,24 +47,14 @@ public class GroupSettings
         return OPTIONS;
     }
 
-    private JsonElement encode()
-    {
-        return CODEC.encodeStart(JsonOps.INSTANCE, this).getOrThrow();
-    }
-
     public static JsonObject encodeForGroupSettings()
     {
         JsonObject json = new JsonObject();
-        for (AbstractEntryGroup<? extends AbstractEntry> allGroup : EntryManager.getAllGroups().values())
+        for (AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings> allGroup : EntryManager.getAllGroups().values())
         {
-            json.add(allGroup.getType(), allGroup.getSettings().encode());
+            json.add(allGroup.getType(), allGroup.encodeSettings());
         }
 
         return json;
-    }
-
-    public Codec<GroupSettings> getCodec()
-    {
-        return CODEC;
     }
 }

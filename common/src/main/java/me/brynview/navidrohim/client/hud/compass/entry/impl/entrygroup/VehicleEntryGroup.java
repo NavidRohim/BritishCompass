@@ -5,6 +5,7 @@ import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.util.ColorHelper;
 import me.brynview.navidrohim.util.GeneralUtils;
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.VehicleEntry>
+public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.VehicleEntry, GroupSettings>
 {
     private static final int SPRITE_SIZE = 10;
 
@@ -40,7 +41,7 @@ public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.Vehi
 
     public VehicleEntryGroup(@Nullable ResourceKey<Level> level)
     {
-        super(level);
+        super(level, GroupSettings.CODEC, new GroupSettings());
         this.atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS);
     }
 

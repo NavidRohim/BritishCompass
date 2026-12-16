@@ -3,7 +3,6 @@ package me.brynview.navidrohim.client.config;
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
@@ -36,7 +35,7 @@ public class FabricClientConfigScreen
                 .collapsed(true)
                 .name(PIN_DEFAULTS_NAME);
 
-        for (AbstractEntryGroup<? extends AbstractEntry> abstractEntryGroup : EntryManager.getAllGroups().values())
+        for (AbstractEntryGroup<?, ?> abstractEntryGroup : EntryManager.getAllGroups().values())
         {
             List<OptionWrapper<Boolean>> groupOptions = abstractEntryGroup.getSettings().getOptions();
             if (abstractEntryGroup.configurableInConfig() && !groupOptions.isEmpty())

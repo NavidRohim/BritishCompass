@@ -1,9 +1,6 @@
 package me.brynview.navidrohim.platform.services;
 
-import journeymap.api.v2.client.IClientAPI;
-import journeymap.api.v2.client.IClientPlugin;
 import me.brynview.navidrohim.Constants;
-import org.jetbrains.annotations.Nullable;
 
 public interface IPlatformHelper {
 
@@ -29,11 +26,6 @@ public interface IPlatformHelper {
      */
     boolean isDevelopmentEnvironment();
 
-    default @Nullable IClientAPI getJourneyMapIntegration()
-    {
-        return null;
-    }
-
     /**
      * Gets the name of the environment type as a string.
      *
@@ -41,5 +33,10 @@ public interface IPlatformHelper {
      */
     default String getEnvironmentName() {
         return isDevelopmentEnvironment() ? "development" : "production";
+    }
+
+    default boolean isJMLoaded()
+    {
+        return isModLoaded(Constants.JM_MOD_ID);
     }
 }

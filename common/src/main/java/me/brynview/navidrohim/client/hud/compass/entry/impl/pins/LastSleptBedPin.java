@@ -17,6 +17,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 public class LastSleptBedPin extends TimedPin
@@ -48,7 +50,7 @@ public class LastSleptBedPin extends TimedPin
 
     public static final String PIN_ID = "last_slept_bed";
 
-    public static final Codec<TimedPin> CODEC = RecordCodecBuilder.create(instance ->
+    public static final Codec<LastSleptBedPin> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     Codec.STRING.fieldOf("marker").forGetter(PinEntry::getMarker),
                     Codec.STRING.fieldOf("level").forGetter(PinEntry::getLevel),
@@ -56,6 +58,7 @@ public class LastSleptBedPin extends TimedPin
                     Codec.INT.fieldOf("colour").forGetter(PinEntry::getHighlightColor),
                     EntrySettings.CODEC.fieldOf("settings").forGetter(PinEntry::getSettings),
                     TrackedJourney.CODEC.optionalFieldOf("tracked", TrackedJourney.none()).forGetter(PinEntry::getJourney),
+                    Codec.unboundedMap(Codec.STRING, Codec.STRING).optionalFieldOf("customData", new HashMap<>()).forGetter(LastSleptBedPin::getCustomData),
                     TimeKeeper.CODEC.fieldOf("timeKeeper").forGetter(TimedPin::getTimeMethod)
             ).apply(instance, LastSleptBedPin::new)
     );
@@ -74,9 +77,9 @@ public class LastSleptBedPin extends TimedPin
         this.renderer = new BedEntryRenderer(this);
     }
 
-    public LastSleptBedPin(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney trackedJourney, TimeKeeper timeKeeper)
+    public LastSleptBedPin(String marker, String level, Vec3 position, Integer colour, EntrySettings settings, TrackedJourney trackedJourney, Map<String, String> customData, TimeKeeper timeKeeper)
     {
-        super(marker, level, position, colour, settings, trackedJourney, timeKeeper);
+        super(marker, level, position, colour, settings, trackedJourney, customData, timeKeeper);
         this.renderer = new BedEntryRenderer(this);
     }
 

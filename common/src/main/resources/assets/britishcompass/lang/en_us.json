@@ -65,6 +65,11 @@
 
   "br.group_options.enabled.name": "Enabled",
   "br.group_options.enabled.description": "If this smart pin group is enabled.",
+  "br.group_options.pins_in_jm.name": "Show pins in JourneyMap",
+  "br.group_options.pins_in_jm.description": "If to show compass pins in JourneyMap as waypoints. When changing this value, you may have to leave and join back.",
+  "br.group_options.waypoints_in_compass.name": "Show JourneyMap waypoints on compass",
+  "br.group_options.waypoints_in_compass.description": "If to show JourneyMap waypoints on the compass.",
+
   "br.smart_groups.map_group.name": "Maps",
   "br.smart_groups.map_group.description": "Settings regarding held maps showing on the compass.",
   "br.smart_groups.vehicle_group.name": "Vehicles",

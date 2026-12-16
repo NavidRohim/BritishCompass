@@ -1,31 +1,31 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup;
 
-import journeymap.api.v2.client.IClientAPI;
 import journeymap.api.v2.common.waypoint.Waypoint;
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
-import me.brynview.navidrohim.platform.Services;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.JMGroupSettings;
 import me.brynview.navidrohim.util.MathHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.WaypointEntry>
+public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.WaypointEntry, JMGroupSettings>
 {
     private static final int WAYPOINT_BLIT_SIZE = 8;
 
     public static final class WaypointEntry extends AbstractEntry
     {
-        private final Waypoint waypoint;
+        private final Identifier icon;
 
         public final class WaypointEntryRenderer extends EntryRenderer<WaypointEntry>
         {
@@ -39,12 +39,12 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
             {
                 guiGraphicsExtractor.blit(
                         GuiPipeline.OPAQUE_TEXTURED_BACKGROUND,
-                        waypoint.getIconIdentifier(),
+                        icon,
                         MathHelper.centerWidthAroundX(WAYPOINT_BLIT_SIZE, screenX), compassRenderContext.getYRowOnCompass(screenYRow),
                         0, 0,
                         WAYPOINT_BLIT_SIZE, WAYPOINT_BLIT_SIZE,
                         WAYPOINT_BLIT_SIZE, WAYPOINT_BLIT_SIZE,
-                        waypoint.getIconColor()
+                        owner.highlightColor
                 );
             }
 
@@ -63,7 +63,7 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
         public WaypointEntry(Waypoint waypoint, String level)
         {
             super(new Vec3(waypoint.getX(), waypoint.getY(), waypoint.getZ()), level, waypoint.getName(), waypoint.getIconColor(), settings);
-            this.waypoint = waypoint;
+            this.icon = waypoint.getIconIdentifier();
             this.renderer = new WaypointEntryRenderer(this);
         }
 
@@ -76,16 +76,15 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
 
     public JMWaypointGroup(@Nullable ResourceKey<Level> level)
     {
-        super(level);
+        super(level, JMGroupSettings.CODEC, new JMGroupSettings());
     }
 
     @Override
     public void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context)
     {
-        IClientAPI api = Services.PLATFORM.getJourneyMapIntegration();
-        for (Waypoint waypoint : api.getAllWaypoints(player.level().dimension()))
+        if (settings.getWaypointsInCompass())
         {
-            this.addEntry(new WaypointEntry(waypoint, getLevel()));
+            BritishCompass.getJMIntegration().addWaypointsToCompass(this, player);
         }
     }
 

@@ -1,0 +1,135 @@
+package me.brynview.navidrohim.client.integration;
+
+import journeymap.api.v2.client.IClientAPI;
+import journeymap.api.v2.client.IClientPlugin;
+import journeymap.api.v2.common.JourneyMapPlugin;
+import journeymap.api.v2.common.event.ClientEventRegistry;
+import journeymap.api.v2.common.waypoint.Waypoint;
+import journeymap.api.v2.common.waypoint.WaypointFactory;
+import journeymap.api.v2.common.waypoint.WaypointGroup;
+import me.brynview.navidrohim.BritishCompass;
+import me.brynview.navidrohim.Constants;
+import me.brynview.navidrohim.client.ClientCommon;
+import me.brynview.navidrohim.client.hud.compass.EntryManager;
+import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.JMWaypointGroup;
+import me.brynview.navidrohim.common.JourneyMapIntegration;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+
+@JourneyMapPlugin(apiVersion = "2.0.0")
+public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegration
+{
+    private static final String GUID_KEY = "guid";
+    private IClientAPI api;
+
+    private boolean isActive()
+    {
+        return ClientCommon.smartWaypointGroup.getSettings().getPinsInJm();
+    }
+
+    @Nullable
+    private Waypoint getWaypoint(AbstractEntry entry)
+    {
+        // To be honest, the GUID does not need to be persistent because a new waypoint is made every game session, it could just be stored as a member variable.
+        String guid = entry.getCustomData(GUID_KEY);
+        return api.getWaypoint(Constants.MOD_ID, guid);
+    }
+
+    @Override
+    public String getModId()
+    {
+        return Constants.MOD_ID;
+    }
+
+    @Override
+    public void initialize(final @NonNull IClientAPI jmClientApi)
+    {
+        api = jmClientApi;
+        BritishCompass.registerJMIntegration(this);
+        ClientEventRegistry.MAPPING_EVENT.subscribe(Constants.MOD_ID, ClientCommon::mappingStart);
+    }
+
+    @Override
+    public void addWaypoint(AbstractEntry entry)
+    {
+        if (isActive())
+        {
+            @Nullable WaypointGroup pinWaypointGroup = api.getWaypointGroupByName(Constants.MOD_ID, Constants.JM_PIN_GROUP_NAME);
+            Waypoint pinWaypoint = WaypointFactory.createWaypoint(Constants.MOD_ID, BlockPos.containing(entry.getPosition()), entry.getLevel(), false);
+            pinWaypoint.setColor(entry.getHighlightColor());
+            pinWaypoint.setName(entry.getMarker());
+
+            if (pinWaypointGroup != null)
+            {
+                pinWaypointGroup.addWaypoint(pinWaypoint);
+            } else {
+                Constants.LOG.warn("Pins group is missing within JM! This is weird! Adding to default.");
+                api.addWaypoint(Constants.MOD_ID, pinWaypoint);
+            }
+
+            entry.setCustomData(GUID_KEY, pinWaypoint.getGuid());
+        }
+    }
+
+    @Override
+    public void editWaypoint(AbstractEntry entry)
+    {
+        if (isActive())
+        {
+            Waypoint pinWaypoint = getWaypoint(entry);
+            if (pinWaypoint != null)
+            {
+                pinWaypoint.setColor(entry.getHighlightColor());
+                pinWaypoint.setName(entry.getMarker());
+                entry.setCustomData(GUID_KEY, pinWaypoint.getGuid());
+            }
+        }
+    }
+
+    @Override
+    public void removeWaypoint(AbstractEntry entry)
+    {
+        if (isActive())
+        {
+            @Nullable Waypoint pinWaypoint = getWaypoint(entry);
+            if (pinWaypoint != null)
+            {
+                api.removeWaypoint(Constants.MOD_ID, pinWaypoint);
+            }
+        }
+    }
+
+    @Override
+    public void refresh()
+    {
+        api.removeAllWaypoints(Constants.MOD_ID);
+        api.removeWaypointGroups(Constants.MOD_ID, true);
+
+        if (isActive())
+        {
+            WaypointGroup pinWaypointGroup = WaypointFactory.createWaypointGroup(Constants.MOD_ID, Constants.JM_PIN_GROUP_NAME);
+            pinWaypointGroup.setPersistent(false);
+            api.addWaypointGroup(pinWaypointGroup);
+
+            for (AbstractEntry allEntry : EntryManager.getAllEntries())
+            {
+                addWaypoint(allEntry);
+            }
+        }
+    }
+
+    @Override
+    public void addWaypointsToCompass(JMWaypointGroup group, LocalPlayer player)
+    {
+        for (Waypoint waypoint : api.getAllWaypoints(player.level().dimension()))
+        {
+            if (!waypoint.getModId().equals(Constants.MOD_ID))
+            {
+                group.addEntry(new JMWaypointGroup.WaypointEntry(waypoint, group.getLevel()));
+            }
+        }
+    }
+}

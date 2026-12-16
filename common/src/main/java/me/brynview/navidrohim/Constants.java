@@ -11,6 +11,7 @@ public class Constants {
 
     public static final String YACL_MOD_ID = "yet_another_config_lib_v3";
     public static final String JM_MOD_ID = "journeymap";
+    public static final String JM_PIN_GROUP_NAME = "Pins";
 
     // This value is Minecraft.font.lineHeight, halved, and rounded down. I don't think the value ever changes so this is here.
     // Maybe in the future it will be glaringly obvious why I shouldn't hardcode this value.

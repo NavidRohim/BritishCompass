@@ -1,11 +1,9 @@
 package me.brynview.navidrohim.common;
 
+import com.google.gson.JsonObject;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
-
-import java.util.HashMap;
 
 /*
 Default config that will be used if YACL is not installed.
@@ -83,9 +81,9 @@ public class DefaultConfig implements ConfigGetter
     }
 
     @Override
-    public HashMap<String, GroupSettings> getAllGroupSettings()
+    public JsonObject getAllGroupSettings()
     {
-        return new HashMap<>();
+        return new JsonObject();
     }
 
     @Override
