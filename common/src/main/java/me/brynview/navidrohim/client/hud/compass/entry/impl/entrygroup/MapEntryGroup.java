@@ -1,5 +1,6 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup;
 
+import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
@@ -19,7 +20,6 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.AtlasIds;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,14 +36,17 @@ Entry group for each map in a players inventory.
 For each explorer / abandoned camp map, an entry will be added to the compass so the player can go there
 without having to hold the map out.
  */
-public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry, GroupSettings>
+public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry>
 {
-    private static final String MARKER = "POI";
-    private final TextureAtlas atlas;
+    private static final GroupSettings.GroupSetting<Boolean> REMOVE_ON_ARRIVAL = new GroupSettings.GroupSetting<>("remove_on_arrival", true);
+    private static final GroupSettings.GroupSetting<Boolean> PLACE_PIN_ON_ARRIVAL = new GroupSettings.GroupSetting<>("place_pin_on_arrival", true);
+    private static final GroupSettings.GroupSetting<Boolean> SHOW_INFO = new GroupSettings.GroupSetting<>("show_info", true);
 
+    private static final String MARKER = "Place of Interest";
+    private final TextureAtlas atlas;
     public MapEntryGroup(ResourceKey<Level> level)
     {
-        super(level, GroupSettings.CODEC, new GroupSettings());
+        super(level, new GroupSettings().addSetting(REMOVE_ON_ARRIVAL).addSetting(SHOW_INFO).addSetting(PLACE_PIN_ON_ARRIVAL));
 
         // This constructor is called inside static init block, so I thought getInstance() or getAtlasManager() would fail because they are called too early.
         // But this class must be loaded later or something?
@@ -72,12 +75,23 @@ public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry, Gr
                 drawMarker(guiGraphicsExtractor, context, screenX, screenYRow);
                 drawDistance(guiGraphicsExtractor, context);
             }
+
+            @Override
+            public void drawDistance(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
+            {
+                if (MapEntryGroup.this.getSettings().getSetting(SHOW_INFO))
+                {
+                    super.drawDistance(guiGraphicsExtractor, compassRenderContext);
+                }
+            }
         }
 
         private final ItemStack mapItem;
         private final Identifier decoId;
         private final int mapId;
+
         private boolean isValid = true;
+        private boolean shouldRender = true;
 
         private final static EntrySettings settings = new EntrySettings()
                 .setShowBackground(false)
@@ -112,18 +126,26 @@ public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry, Gr
             super.tick(player);
             if ((int) player.getX() == (int) position.x && (int) player.getZ() == (int) position.z && isValid)
             {
-                isValid = false;
-                mapItem.set(ClientCommon.HAS_REACHED, true);
-                MapEntryGroup.this.removeEntry(this);
+                if (MapEntryGroup.this.getSettings().getSetting(REMOVE_ON_ARRIVAL))
+                {
+                    mapItem.set(ClientCommon.HAS_REACHED, true);
+                    MapEntryGroup.this.removeEntry(this);
+                    shouldRender = false;
+                    isValid = false;
+                }
 
-                Compass.addEntry(new PinEntry("Landmark #" + mapId, GeneralUtils.getDimensionFromPlayer(player), position, highlightColor, EntrySettings.builtin().setPersistent(false), TrackedJourney.empty()));
+                if (MapEntryGroup.this.getSettings().getSetting(PLACE_PIN_ON_ARRIVAL) && !mapItem.getOrDefault(ClientCommon.PLACED_PIN, false))
+                {
+                    mapItem.set(ClientCommon.PLACED_PIN, true);
+                    Compass.addEntry(new PinEntry(mapItem.getItemName().getString() + " (#%s)".formatted(mapId), GeneralUtils.getDimensionFromPlayer(player), position, highlightColor, EntrySettings.builtin().setPersistent(false), TrackedJourney.empty()));
+                }
             }
         }
 
         @Override
         public boolean shouldRender()
         {
-            return isValid;
+            return shouldRender;
         }
     }
 
@@ -141,7 +163,7 @@ public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry, Gr
                 if (itemStack.getItem() instanceof MapItem && !itemStack.getOrDefault(ClientCommon.HAS_REACHED, false)) // Check if MapItem. This is the case for all maps. Normal maps, abandoned camp maps or explorer maps
                 {
                     // Get the "decoration" as minecraft calls it. Which is the abandoned structure or POI.
-                    MapDecorations.Entry saved = itemStack.get(DataComponents.MAP_DECORATIONS).decorations().get("+"); // What is this key?
+                    MapDecorations.Entry saved = itemStack.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY).decorations().get("+"); // What is this key?
                     int mapId = itemStack.get(DataComponents.MAP_ID).id();
 
                     Vec3 pos = new Vec3(saved.x(), player.getY(), saved.z());
@@ -187,4 +209,6 @@ public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry, Gr
     {
         return "map_group";
     }
+
 }
+

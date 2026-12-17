@@ -36,6 +36,11 @@ public class ClientCommon
             Identifier.fromNamespaceAndPath(Constants.MOD_ID, "has_reached"),
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).build()
     );
+    public static final DataComponentType<Boolean> PLACED_PIN = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Identifier.fromNamespaceAndPath(Constants.MOD_ID, "placed_pin"),
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL).build()
+    );
     public static JMWaypointGroup smartWaypointGroup;
 
     public static void init()
@@ -62,7 +67,7 @@ public class ClientCommon
         JsonObject savedSettings = BritishCompass.getConfig().getAllGroupSettings();
         savedSettings.entrySet().forEach(entry ->
         {
-            AbstractEntryGroup<?, ?> group = EntryManager.getAllGroups().get(entry.getKey());
+            AbstractEntryGroup<?> group = EntryManager.getAllGroups().get(entry.getKey());
             if (group == null)
             {
                 Constants.LOG.info("No registered smart group for saved settings '{}'", entry.getKey());

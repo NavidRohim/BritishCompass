@@ -35,7 +35,7 @@ public class FabricClientConfigScreen
                 .collapsed(true)
                 .name(PIN_DEFAULTS_NAME);
 
-        for (AbstractEntryGroup<?, ?> abstractEntryGroup : EntryManager.getAllGroups().values())
+        for (AbstractEntryGroup<?> abstractEntryGroup : EntryManager.getAllGroups().values())
         {
             List<OptionWrapper<Boolean>> groupOptions = abstractEntryGroup.getSettings().getOptions();
             if (abstractEntryGroup.configurableInConfig() && !groupOptions.isEmpty())

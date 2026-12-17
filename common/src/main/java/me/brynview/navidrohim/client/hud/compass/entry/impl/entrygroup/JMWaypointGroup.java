@@ -7,7 +7,7 @@ import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.JMGroupSettings;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.util.MathHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -19,9 +19,12 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.WaypointEntry, JMGroupSettings>
+public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.WaypointEntry>
 {
     private static final int WAYPOINT_BLIT_SIZE = 8;
+
+    public static final GroupSettings.GroupSetting<Boolean> WAYPOINTS_IN_COMPASS = new GroupSettings.GroupSetting<>("jm_to_compass", true);
+    public static final GroupSettings.GroupSetting<Boolean> PINS_IN_JOURNEYMAP = new GroupSettings.GroupSetting<>("compass_to_jm", true);
 
     public static final class WaypointEntry extends AbstractEntry
     {
@@ -76,13 +79,13 @@ public class JMWaypointGroup extends AbstractEntryGroup<JMWaypointGroup.Waypoint
 
     public JMWaypointGroup(@Nullable ResourceKey<Level> level)
     {
-        super(level, JMGroupSettings.CODEC, new JMGroupSettings());
+        super(level, new GroupSettings().addSetting(WAYPOINTS_IN_COMPASS).addSetting(PINS_IN_JOURNEYMAP));
     }
 
     @Override
     public void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context)
     {
-        if (settings.getWaypointsInCompass())
+        if (settings.getSetting(WAYPOINTS_IN_COMPASS))
         {
             BritishCompass.getJMIntegration().addWaypointsToCompass(this, player);
         }

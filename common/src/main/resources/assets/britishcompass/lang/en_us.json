@@ -31,9 +31,7 @@
   "br.config.category.compass.shouldShowKeyHelper": "Key table in pin view",
   "br.config.category.compass.shouldShowKeyHelper.description": "if a table of keybinds should be shown in pin view.",
 
-  "br.command.refresh.success": "Refreshed weather",
-
-  "key.category.britishweather.keybinds": "British Compass",
+  "key.category.britishcompass.keybinds": "British Compass",
   "br.keybind.showPins": "Pin view",
   "br.keybind.debug": "Debug",
   "br.keybind.delete_pin": "Delete pin",
@@ -65,10 +63,22 @@
 
   "br.group_options.enabled.name": "Enabled",
   "br.group_options.enabled.description": "If this smart pin group is enabled.",
-  "br.group_options.pins_in_jm.name": "Show pins in JourneyMap",
-  "br.group_options.pins_in_jm.description": "If to show compass pins in JourneyMap as waypoints. When changing this value, you may have to leave and join back.",
-  "br.group_options.waypoints_in_compass.name": "Show JourneyMap waypoints on compass",
-  "br.group_options.waypoints_in_compass.description": "If to show JourneyMap waypoints on the compass.",
+  "br.group_options.compass_to_jm.name": "Show pins in JourneyMap",
+  "br.group_options.compass_to_jm.description": "If to show compass pins in JourneyMap as waypoints. When changing this value, you may have to leave and join back.",
+  "br.group_options.jm_to_compass.name": "Show JourneyMap waypoints on compass",
+  "br.group_options.jm_to_compass.description": "If to show JourneyMap waypoints on the compass.",
+
+  "br.group_options.minecarts.name": "Show minecarts",
+  "br.group_options.minecarts.description": "If Minecarts (or subtypes thereof, I.E. furnace minecart, chest minecart, etc) will be shown on the compass.",
+  "br.group_options.boats.name": "Show boats",
+  "br.group_options.boats.description": "If boats (or subtypes thereof, I.E. chest boat) will be shown on the compass.",
+
+  "br.group_options.remove_on_arrival.name": "Remove when reached",
+  "br.group_options.remove_on_arrival.description": "Reached POI will be marked, and will not show on the compass again.",
+  "br.group_options.show_info.name": "Show info",
+  "br.group_options.show_info.description": "show extra info, like what map number and distance.",
+  "br.group_options.place_pin_on_arrival.name": "Place pin on arrival",
+  "br.group_options.place_pin_on_arrival.description": "If to place a non-persistent pin at the POIs location when reached.",
 
   "br.smart_groups.map_group.name": "Maps",
   "br.smart_groups.map_group.description": "Settings regarding held maps showing on the compass.",

@@ -57,10 +57,10 @@ public class PinSettingsScreen extends Screen implements DummyPin
             OptionWrapper<Boolean> optionWrapper = optionWrapperList.get(i);
             Checkbox cbTest = Checkbox.builder(optionWrapper.getOptionDisplayName(), font)
                     .onValueChange((_, v) -> optionWrapper.setValue(v))
-                    .tooltip(optionWrapper.getOptionDescription())
                     .selected(optionWrapper.getValue())
                     .build();
 
+            cbTest.setTooltip(optionWrapper.getOptionDescription());
             optionsGrid.addChild(cbTest, i % OPTIONS_PER_COLUMN, i / OPTIONS_PER_COLUMN);
         }
 

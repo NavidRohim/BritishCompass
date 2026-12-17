@@ -27,7 +27,7 @@ public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegratio
 
     private boolean isActive()
     {
-        return ClientCommon.smartWaypointGroup.getSettings().getPinsInJm();
+        return ClientCommon.smartWaypointGroup.getSettings().enabled.getValue() && ClientCommon.smartWaypointGroup.getSettings().getSetting(JMWaypointGroup.PINS_IN_JOURNEYMAP);
     }
 
     @Nullable

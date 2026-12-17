@@ -23,41 +23,39 @@ An entry group is just a list of entries. Each entry is normal and can be a subc
 But, the entries will only have the end tick and not any other tick in the TickableAndExpirable interface.
 Instead, the EntryGroup will tick which can dictate behaviour for the child entries.
  */
-public abstract class AbstractEntryGroup<T extends AbstractEntry, S extends GroupSettings> implements TickableAndExpirable
+public abstract class AbstractEntryGroup<T extends AbstractEntry> implements TickableAndExpirable
 {
     private final String level;
     private final List<T> entries = new ArrayList<>();
     private final List<T> pendingRemoved = new ArrayList<>();
-    private final Codec<S> settingsCodec;
-    protected S settings;
+    protected GroupSettings settings;
 
-    protected AbstractEntryGroup(@Nullable ResourceKey<Level> level, Codec<S> settingsCodec, S defaults)
+    protected AbstractEntryGroup(@Nullable ResourceKey<Level> level, GroupSettings defaults)
     {
-        this.settingsCodec = settingsCodec;
         this.settings = defaults;
         this.level = level != null ? level.identifier().toString() : "all";
     }
 
-    public void setSettings(S settings)
+    public void setSettings(GroupSettings settings)
     {
         this.settings = settings;
     }
 
-    public S getSettings()
+    public GroupSettings getSettings()
     {
         return settings;
     }
 
     public void loadSettings(JsonElement savedSettings)
     {
-        settingsCodec.parse(JsonOps.INSTANCE, savedSettings)
+        GroupSettings.CODEC.parse(JsonOps.INSTANCE, savedSettings)
                 .resultOrPartial(error -> Constants.LOG.warn("Invalid settings for {}: {}", getType(), error))
                 .ifPresent(this::setSettings);
     }
 
     public JsonElement encodeSettings()
     {
-        return settingsCodec.encodeStart(JsonOps.INSTANCE, settings).getOrThrow();
+        return GroupSettings.CODEC.encodeStart(JsonOps.INSTANCE, settings).getOrThrow();
     }
 
     public List<T> getEntries()

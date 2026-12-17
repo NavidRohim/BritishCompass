@@ -454,7 +454,7 @@ public class Compass
         }
     }
 
-    private void tickAndRenderGroup(GuiGraphicsExtractor guiGraphicsExtractor, AbstractEntryGroup<? extends AbstractEntry, ? extends GroupSettings> group, LocalPlayer player)
+    private void tickAndRenderGroup(GuiGraphicsExtractor guiGraphicsExtractor, AbstractEntryGroup<? extends AbstractEntry> group, LocalPlayer player)
     {
         if ((group.isBuiltIn() && !BritishCompass.getConfig().shouldShowBuiltinObjectives()) || !group.getSettings().enabled.getValue())
         {
@@ -481,15 +481,15 @@ public class Compass
     private void drawEntries(GuiGraphicsExtractor guiGraphicsExtractor, LocalPlayer player)
     {
         // Draw entries inside of entry groups.
-        Set<AbstractEntryGroup<?, ?>> groupsToCheck = EntryManager.getEntryGroupsInDimension(player.level().dimension());
-        Set<AbstractEntryGroup<?, ?>> generalGroups = EntryManager.getEntryGroupsInAll();
+        Set<AbstractEntryGroup<?>> groupsToCheck = EntryManager.getEntryGroupsInDimension(player.level().dimension());
+        Set<AbstractEntryGroup<?>> generalGroups = EntryManager.getEntryGroupsInAll();
 
-        for (AbstractEntryGroup<?, ?> generalGroup : generalGroups)
+        for (AbstractEntryGroup<?> generalGroup : generalGroups)
         {
             tickAndRenderGroup(guiGraphicsExtractor, generalGroup, player);
         }
 
-        for (AbstractEntryGroup<?, ?> group : groupsToCheck)
+        for (AbstractEntryGroup<?> group : groupsToCheck)
         {
             tickAndRenderGroup(guiGraphicsExtractor, group, player);
         }

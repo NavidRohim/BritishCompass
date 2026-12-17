@@ -24,13 +24,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.vehicle.VehicleEntity;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.Minecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.VehicleEntry, GroupSettings>
+public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.VehicleEntry>
 {
     private static final int SPRITE_SIZE = 10;
 
@@ -39,9 +41,12 @@ public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.Vehi
     private BlockPos pos = BlockPos.ZERO;
     private @Nullable Entity currentlyRiddenVehicle = null;
 
+    private static final GroupSettings.GroupSetting<Boolean> MINECARTS = new GroupSettings.GroupSetting<>("minecarts", true);
+    private static final GroupSettings.GroupSetting<Boolean> BOATS = new GroupSettings.GroupSetting<>("boats", true);
+
     public VehicleEntryGroup(@Nullable ResourceKey<Level> level)
     {
-        super(level, GroupSettings.CODEC, new GroupSettings());
+        super(level, new GroupSettings().addSetting(MINECARTS).addSetting(BOATS));
         this.atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS);
     }
 
@@ -120,6 +125,11 @@ public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.Vehi
         currentlyRiddenVehicle = player.getVehicle();
         GeneralUtils.getEntitiesInView(player, VehicleEntity.class, context.partialTicks, 20).forEach(entity ->
         {
+            if ( (entity instanceof AbstractBoat && !getSettings().getSetting(BOATS)) || (entity instanceof AbstractMinecart && !getSettings().getSetting(MINECARTS)))
+            {
+                return;
+            }
+
             @Nullable ItemStack vehicleItemStack = entity.getPickResult();
             if (vehicleItemStack == null)
             {
