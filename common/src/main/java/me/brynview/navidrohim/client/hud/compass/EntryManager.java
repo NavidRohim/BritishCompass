@@ -232,6 +232,12 @@ public class EntryManager
         {
             if (!PROVIDERS.containsKey(id) || entry.absoluteSingleton()) // Check if singleton exists, if not, put.
             {
+                @Nullable AbstractEntry oldSingleton = PROVIDERS.get(id);
+                if (oldSingleton != null)
+                {
+                    oldSingleton.removed();
+                }
+
                 PROVIDERS_DIMENSION_SORTED.computeIfAbsent(entry.getLevel(), _ -> new HashMap<>()).put(id, entry);
                 PROVIDERS.put(id, entry);
             }

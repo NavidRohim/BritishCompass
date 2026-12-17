@@ -112,5 +112,5 @@
   "br.ui.calendar.nav_month": "Month",
   "br.ui.calendar.nav_year": "Year",
 
-  "br.integration.jm.pins_group.description": "Group where BritishCompass pins are stored if integration is enabled. You may modify the group and waypoints inside, but your changes will not persist to your next session."
+  "br.integration.jm.pins_group.description": "Group where BritishCompass pins are stored if integration is enabled. Changes will not persist."
 }
