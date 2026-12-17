@@ -188,8 +188,8 @@ public class EntryManager
     public static void tick(@NotNull LocalPlayer player)
     {
         // check providers
-        PROVIDERS.values().removeIf(AbstractEntry::hasExpired);
-        PROVIDERS_DIMENSION_SORTED.forEach((_, innerMap) -> innerMap.values().removeIf(AbstractEntry::hasExpired));
+        PROVIDERS.values().removeIf(AbstractEntry::isDead);
+        PROVIDERS_DIMENSION_SORTED.forEach((_, innerMap) -> innerMap.values().removeIf(AbstractEntry::isDead));
 
         PROVIDERS.values().forEach((p) -> p.tick(player));
 
@@ -244,6 +244,7 @@ public class EntryManager
 
     public static void removeEntry(AbstractEntry highlightedEntry)
     {
+        highlightedEntry.removed();
         PROVIDERS.remove(highlightedEntry.getId());
         PROVIDERS_DIMENSION_SORTED.get(highlightedEntry.getLevel()).remove(highlightedEntry.getId());
     }

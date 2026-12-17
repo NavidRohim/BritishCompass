@@ -621,7 +621,6 @@ public class Compass
             }
 
             EntryManager.removeEntry(entry);
-            BritishCompass.getJMIntegration().removeWaypoint(entry);
 
             if (entry == highlightedEntry)
             {
@@ -768,6 +767,7 @@ public class Compass
     public static void addEntry(AbstractEntry provider)
     {
         EntryManager.addEntry(provider);
+        BritishCompass.getJMIntegration().addWaypoint(provider);
     }
 
     public static void cleanupAndReset()

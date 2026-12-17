@@ -1,5 +1,6 @@
 package me.brynview.navidrohim.client.hud.compass.entry.entry;
 
+import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.TickableAndExpirable;
@@ -140,6 +141,12 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
         this.highlightColor = highlightColor;
         this.highlightBgColour = ColorHelper.getBackgroundColour(highlightColor);
         this.defaultColour = ColorHelper.shiftColourToOpacity(highlightColor, 170);
+    }
+
+    @Override
+    public void removed()
+    {
+        BritishCompass.getJMIntegration().removeWaypoint(this);
     }
 
     protected List<String> getInfoSlots()

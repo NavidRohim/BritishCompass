@@ -53,6 +53,7 @@ public class TimedPin extends PinEntry
     {
         StringBuilder sb = new StringBuilder().append(withSeparator ? " | " : ' ');
         long totalSeconds = getTimeMethod().timeLeft() / 1000L;
+        boolean isEmpty = true;
 
         long days = totalSeconds / 86_400L;
         long hours = (totalSeconds % 86_400L) / 3_600L;
@@ -61,19 +62,22 @@ public class TimedPin extends PinEntry
         if (days > 0)
         {
             sb.append(days).append("d ");
+            isEmpty = false;
         }
 
         if (hours > 0)
         {
             sb.append(hours).append("h ");
+            isEmpty = false;
         }
 
         if (minutes > 0)
         {
             sb.append(minutes).append("m ");
+            isEmpty = false;
         }
 
-        if (sb.length() == 1)
+        if (isEmpty)
         {
             sb.append(totalSeconds).append("s");
         }

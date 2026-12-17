@@ -16,12 +16,15 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.JMWaypoin
 import me.brynview.navidrohim.common.JourneyMapIntegration;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 @JourneyMapPlugin(apiVersion = "2.0.0")
 public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegration
 {
+    private static final Component PINS_GROUP_DESC = Component.translatable("br.integration.jm.pins_group.description");
     private static final String GUID_KEY = "guid";
     private IClientAPI api;
 
@@ -61,6 +64,14 @@ public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegratio
             Waypoint pinWaypoint = WaypointFactory.createWaypoint(Constants.MOD_ID, BlockPos.containing(entry.getPosition()), entry.getLevel(), false);
             pinWaypoint.setColor(entry.getHighlightColor());
             pinWaypoint.setName(entry.getMarker());
+
+            @Nullable Identifier entrySprite = entry.getRenderer().sprite();
+
+            if (entrySprite != null)
+            {
+                // JourneyMap loads the PNG directly, bypassing the GUI sprite atlas.
+                pinWaypoint.setIconIdentifier(entrySprite.withPrefix("textures/gui/sprites/").withSuffix(".png"));
+            }
 
             if (pinWaypointGroup != null)
             {
@@ -111,6 +122,7 @@ public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegratio
         if (isActive())
         {
             WaypointGroup pinWaypointGroup = WaypointFactory.createWaypointGroup(Constants.MOD_ID, Constants.JM_PIN_GROUP_NAME);
+            pinWaypointGroup.setDescription(PINS_GROUP_DESC.getString());
             pinWaypointGroup.setPersistent(false);
             api.addWaypointGroup(pinWaypointGroup);
 

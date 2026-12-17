@@ -264,7 +264,6 @@ public class PinManageScreen extends Screen implements DummyPin
         }
 
         Compass.addEntry(newEntry);
-        BritishCompass.getJMIntegration().addWaypoint(newEntry);
     }
 
     private void edit()

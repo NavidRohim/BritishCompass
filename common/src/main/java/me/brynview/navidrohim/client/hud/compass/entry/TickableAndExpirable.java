@@ -16,10 +16,21 @@ public interface TickableAndExpirable
     default void tick(@NotNull LocalPlayer player) {}
     default void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context) {}
     default void endTick(@NotNull LocalPlayer player) {}
+    default void removed() {}
 
     default boolean hasExpired()
     {
         return false;
+    }
+
+    default boolean isDead()
+    {
+        boolean expired = hasExpired();
+        if (expired)
+        {
+            removed();
+        }
+        return expired;
     }
 
     default boolean isBuiltIn()

@@ -16,6 +16,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -25,7 +26,7 @@ public class LastSleptBedPin extends TimedPin
 {
     private static final class BedEntryRenderer extends EntryRenderer<LastSleptBedPin>
     {
-        private static final Identifier bed = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/bed");
+        private static final Identifier RED_BED = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "item/bed");
         private static final int bedSquare = 10;
         private static final int bedSquareHalf = bedSquare / 2;
 
@@ -38,13 +39,19 @@ public class LastSleptBedPin extends TimedPin
         public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext, int x, float yRow)
         {
             int y = compassRenderContext.getYOnRowCentered(0, bedSquare);
-            guiGraphicsExtractor.blitSprite(GuiPipeline.OPAQUE_TEXTURED_BACKGROUND, bed, screenX - bedSquareHalf, y, bedSquare, bedSquare);
+            guiGraphicsExtractor.blitSprite(GuiPipeline.OPAQUE_TEXTURED_BACKGROUND, RED_BED, screenX - bedSquareHalf, y, bedSquare, bedSquare);
         }
 
         @Override
         public void drawDecoration(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
         {
 
+        }
+
+        @Override
+        public Identifier sprite()
+        {
+            return RED_BED;
         }
     }
 
@@ -66,7 +73,7 @@ public class LastSleptBedPin extends TimedPin
     public LastSleptBedPin(String level, Vec3 position)
     {
         super(
-                "Last sleep position",
+                "Last slept bed",
                 level,
                 position,
                 ColorHelper.FADED_WHITE,
