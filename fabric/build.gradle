@@ -17,6 +17,10 @@ repositories {
         url = 'https://maven.blamejared.com'
     }
     maven {
+        name = "Xaero's Maven"
+        url = "https://chocolateminecraft.com/maven"
+    }
+    maven {
         name 'Xander Maven'
         url 'https://maven.isxander.dev/releases'
     }
@@ -37,6 +41,7 @@ dependencies {
     }
 
     compileOnlyApi("info.journeymap:journeymap-api-fabric:$project.journeymap_api_version")
+    compileOnly("xaero.minimap:xaerominimap-common-$project.minecraft_version:$xaeros_minimap_version")
     runtimeOnly("me.djtheredstoner:DevAuth-fabric:1.2.2")
 }
 

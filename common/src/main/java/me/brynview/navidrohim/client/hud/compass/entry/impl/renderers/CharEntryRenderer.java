@@ -3,8 +3,8 @@ package me.brynview.navidrohim.client.hud.compass.entry.impl.renderers;
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
-import me.brynview.navidrohim.util.GeneralUtils;
-import me.brynview.navidrohim.util.MathHelper;
+import me.brynview.navidrohim.client.util.GeneralUtils;
+import me.brynview.navidrohim.client.util.MathHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.FormattedCharSequence;
 

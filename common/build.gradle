@@ -18,6 +18,10 @@ repositories {
         url = 'https://maven.blamejared.com'
     }
     maven {
+        url = "https://chocolateminecraft.com/maven"
+        name = "Xaero's Maven"
+    }
+    maven {
         url = "https://maven.isxander.dev/releases"
     }
 
@@ -32,6 +36,7 @@ dependencies {
     // Fabric and NeoForge both bundle MixinExtras, so it is safe to use it in common
     compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.3'))
     compileOnly "info.journeymap:journeymap-api-common:$project.journeymap_api_version"
+    compileOnly "xaero.minimap:xaerominimap-common-$project.minecraft_version:$xaeros_minimap_version"
 }
 
 configurations {

@@ -1,10 +1,10 @@
 package me.brynview.navidrohim;
 
-import me.brynview.navidrohim.common.DefaultConfig;
+import me.brynview.navidrohim.client.config.DefaultConfig;
 import me.brynview.navidrohim.common.config.FabricConfig;
 import me.brynview.navidrohim.common.config.FabricConfigSerializer;
 import me.brynview.navidrohim.platform.Services;
-import me.brynview.navidrohim.common.ConfigGetter;
+import me.brynview.navidrohim.client.config.ConfigGetter;
 import net.fabricmc.api.ModInitializer;
 
 public class FabricMain implements ModInitializer {

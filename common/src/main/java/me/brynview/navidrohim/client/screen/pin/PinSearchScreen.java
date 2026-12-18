@@ -7,8 +7,8 @@ import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
-import me.brynview.navidrohim.util.ColorHelper;
-import me.brynview.navidrohim.util.GeneralUtils;
+import me.brynview.navidrohim.client.util.ColorHelper;
+import me.brynview.navidrohim.client.util.GeneralUtils;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
@@ -35,8 +35,8 @@ import org.jspecify.annotations.NonNull;
 import java.util.*;
 import java.util.List;
 
-import static me.brynview.navidrohim.util.ColorHelper.FADED_WHITE;
-import static me.brynview.navidrohim.util.ColorHelper.WHITE;
+import static me.brynview.navidrohim.client.util.ColorHelper.FADED_WHITE;
+import static me.brynview.navidrohim.client.util.ColorHelper.WHITE;
 
 public class PinSearchScreen extends Screen
 {

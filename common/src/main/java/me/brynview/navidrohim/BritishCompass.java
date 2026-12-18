@@ -1,14 +1,14 @@
 package me.brynview.navidrohim;
 
-import me.brynview.navidrohim.client.integration.NoJMIntegration;
-import me.brynview.navidrohim.common.ConfigGetter;
-import me.brynview.navidrohim.common.JourneyMapIntegration;
+import me.brynview.navidrohim.client.integration.map.NoMapIntegration;
+import me.brynview.navidrohim.client.config.ConfigGetter;
+import me.brynview.navidrohim.client.integration.MapIntegration;
 import org.jetbrains.annotations.NotNull;
 
 public class BritishCompass
 {
     private static ConfigGetter CONFIG;
-    private static JourneyMapIntegration journeyMapIntegration = new NoJMIntegration();
+    private static MapIntegration journeyMapIntegration = new NoMapIntegration();
     /*
     Since the config is not present in the common namespace, each mod loader must provide their own config (using YACL, which doesn't have a common JAR).
     Then pass an instance of CommonModConfig to common init so all common code can use it.
@@ -18,7 +18,7 @@ public class BritishCompass
         CONFIG = config;
     }
 
-    public static void registerJMIntegration(@NotNull JourneyMapIntegration integration)
+    public static void registerMapIntegration(@NotNull MapIntegration integration)
     {
         journeyMapIntegration = integration;
     }
@@ -29,7 +29,7 @@ public class BritishCompass
         return CONFIG;
     }
 
-    public static JourneyMapIntegration getJMIntegration()
+    public static MapIntegration getJMIntegration()
     {
         return journeyMapIntegration;
     }

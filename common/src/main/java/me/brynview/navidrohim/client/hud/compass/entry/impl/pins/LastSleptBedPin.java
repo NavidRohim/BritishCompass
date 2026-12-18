@@ -9,14 +9,13 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettin
 import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
-import me.brynview.navidrohim.util.ColorHelper;
+import me.brynview.navidrohim.client.util.ColorHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;

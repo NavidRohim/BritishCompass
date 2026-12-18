@@ -1,8 +1,8 @@
 package me.brynview.navidrohim.client.screen.elements;
 
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.util.ColorHelper;
-import me.brynview.navidrohim.util.GeneralUtils;
+import me.brynview.navidrohim.client.util.ColorHelper;
+import me.brynview.navidrohim.client.util.GeneralUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;

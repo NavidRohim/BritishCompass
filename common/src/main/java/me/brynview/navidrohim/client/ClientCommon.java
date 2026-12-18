@@ -8,13 +8,14 @@ import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.JMWaypointGroup;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapModIntegrationWaypointGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.VehicleEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.DeathPin;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.TimedPin;
+import me.brynview.navidrohim.client.integration.map.XaerosIntegration;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import me.brynview.navidrohim.platform.Services;
 import net.minecraft.client.player.LocalPlayer;
@@ -41,7 +42,7 @@ public class ClientCommon
             Identifier.fromNamespaceAndPath(Constants.MOD_ID, "placed_pin"),
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).build()
     );
-    public static JMWaypointGroup smartWaypointGroup;
+    public static MapModIntegrationWaypointGroup smartWaypointGroup;
 
     public static void init()
     {
@@ -60,8 +61,13 @@ public class ClientCommon
 
         if (Services.PLATFORM.isJMLoaded())
         {
-            smartWaypointGroup = new JMWaypointGroup(null);
+            smartWaypointGroup = new MapModIntegrationWaypointGroup(null);
             EntryManager.addEntryGroup(smartWaypointGroup);
+        } else if (Services.PLATFORM.isModLoaded("xaerominimap"))
+        {
+            smartWaypointGroup = new MapModIntegrationWaypointGroup(null);
+            EntryManager.addEntryGroup(smartWaypointGroup);
+            BritishCompass.registerMapIntegration(new XaerosIntegration());
         }
 
         JsonObject savedSettings = BritishCompass.getConfig().getAllGroupSettings();
@@ -81,11 +87,12 @@ public class ClientCommon
 
     public static void mappingStart(MappingEvent ignored)
     {
-        BritishCompass.getJMIntegration().refresh();
+        BritishCompass.getJMIntegration().addPinsToMap();
     }
 
     public static void tickClient(@NotNull LocalPlayer player)
     {
+        BritishCompass.getJMIntegration().tick(player);
         Compass.getInstance().tick(player);
         KeyHandler.tick();
     }
@@ -100,6 +107,7 @@ public class ClientCommon
 
     public static void leaveServerEvent()
     {
+        BritishCompass.getJMIntegration().onDisconnect();
         Compass.cleanupAndReset();
     }
 

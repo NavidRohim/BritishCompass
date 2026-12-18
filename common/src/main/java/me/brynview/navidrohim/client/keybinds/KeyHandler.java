@@ -4,15 +4,12 @@ import com.mojang.blaze3d.platform.InputConstants;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
-import me.brynview.navidrohim.util.ColorHelper;
+import me.brynview.navidrohim.client.util.ColorHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.jetbrains.annotations.Nullable;
-import org.spongepowered.include.com.google.common.collect.ImmutableCollection;
 
 import java.util.List;
 import java.util.function.BiConsumer;

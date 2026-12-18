@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.util;
+package me.brynview.navidrohim.client.util;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

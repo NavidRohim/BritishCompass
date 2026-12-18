@@ -2,9 +2,6 @@ package me.brynview.navidrohim.client.hud.compass.entry.impl;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.util.MathHelper;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public class TrackedJourney

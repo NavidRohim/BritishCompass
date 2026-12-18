@@ -5,7 +5,7 @@ import com.mojang.serialization.JsonOps;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
-import me.brynview.navidrohim.common.ConfigGetter;
+import me.brynview.navidrohim.client.config.ConfigGetter;
 
 public class FabricConfig implements ConfigGetter
 {

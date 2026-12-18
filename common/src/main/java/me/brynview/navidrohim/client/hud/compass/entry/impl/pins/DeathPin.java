@@ -7,7 +7,7 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettin
 import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.CharEntryRenderer;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
-import me.brynview.navidrohim.util.ColorHelper;
+import me.brynview.navidrohim.client.util.ColorHelper;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.NbtOps;

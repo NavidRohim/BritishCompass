@@ -22,7 +22,7 @@
           "me.brynview.navidrohim.client.config.FabricClientConfig"
         ],
         "journeymap": [
-          "me.brynview.navidrohim.client.integration.DefaultJMIntegration"
+          "me.brynview.navidrohim.client.integration.map.JourneyMapIntegration"
         ]
     },
     "mixins": [

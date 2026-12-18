@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.common;
+package me.brynview.navidrohim.client.config;
 
 import com.google.gson.JsonObject;
 import me.brynview.navidrohim.Constants;

@@ -3,7 +3,7 @@ package me.brynview.navidrohim.client.screen.pin;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.OptionWrapper;
 import me.brynview.navidrohim.client.screen.elements.DummyPin;
-import me.brynview.navidrohim.util.GeneralUtils;
+import me.brynview.navidrohim.client.util.GeneralUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;

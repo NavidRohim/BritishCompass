@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.client.integration;
+package me.brynview.navidrohim.client.integration.map;
 
 import journeymap.api.v2.client.IClientAPI;
 import journeymap.api.v2.client.IClientPlugin;
@@ -12,8 +12,8 @@ import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.JMWaypointGroup;
-import me.brynview.navidrohim.common.JourneyMapIntegration;
+import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapModIntegrationWaypointGroup;
+import me.brynview.navidrohim.client.integration.MapIntegration;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -22,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 @JourneyMapPlugin(apiVersion = "2.0.0")
-public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegration
+public class JourneyMapIntegration implements IClientPlugin, MapIntegration
 {
     private static final Component PINS_GROUP_DESC = Component.translatable("br.integration.jm.pins_group.description");
     private static final String GUID_KEY = "guid";
@@ -30,7 +30,7 @@ public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegratio
 
     private boolean isActive()
     {
-        return ClientCommon.smartWaypointGroup.getSettings().enabled.getValue() && ClientCommon.smartWaypointGroup.getSettings().getSetting(JMWaypointGroup.PINS_IN_JOURNEYMAP);
+        return ClientCommon.smartWaypointGroup.getSettings().enabled.getValue() && ClientCommon.smartWaypointGroup.getSettings().getSetting(MapModIntegrationWaypointGroup.PINS_IN_MAP);
     }
 
     @Nullable
@@ -51,7 +51,7 @@ public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegratio
     public void initialize(final @NonNull IClientAPI jmClientApi)
     {
         api = jmClientApi;
-        BritishCompass.registerJMIntegration(this);
+        BritishCompass.registerMapIntegration(this);
         ClientEventRegistry.MAPPING_EVENT.subscribe(Constants.MOD_ID, ClientCommon::mappingStart);
     }
 
@@ -114,7 +114,7 @@ public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegratio
     }
 
     @Override
-    public void refresh()
+    public void addPinsToMap()
     {
         api.removeAllWaypoints(Constants.MOD_ID);
         api.removeWaypointGroups(Constants.MOD_ID, true);
@@ -134,13 +134,13 @@ public class DefaultJMIntegration implements IClientPlugin, JourneyMapIntegratio
     }
 
     @Override
-    public void addWaypointsToCompass(JMWaypointGroup group, LocalPlayer player)
+    public void addWaypointsToCompass(MapModIntegrationWaypointGroup group, LocalPlayer player)
     {
         for (Waypoint waypoint : api.getAllWaypoints(player.level().dimension()))
         {
             if (!waypoint.getModId().equals(Constants.MOD_ID))
             {
-                group.addEntry(new JMWaypointGroup.WaypointEntry(waypoint, group.getLevel()));
+                group.addEntry(new MapModIntegrationWaypointGroup.WaypointEntry(waypoint.getX(), waypoint.getY(), waypoint.getZ(), waypoint.getName(), waypoint.getIconColor(), waypoint.getIconIdentifier(), group.getLevel()));
             }
         }
     }

@@ -5,7 +5,6 @@ import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
@@ -13,9 +12,9 @@ import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
 import me.brynview.navidrohim.client.screen.pin.PinManageScreen;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
-import me.brynview.navidrohim.util.ColorHelper;
-import me.brynview.navidrohim.util.GeneralUtils;
-import me.brynview.navidrohim.util.MathHelper;
+import me.brynview.navidrohim.client.util.ColorHelper;
+import me.brynview.navidrohim.client.util.GeneralUtils;
+import me.brynview.navidrohim.client.util.MathHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -38,7 +37,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-import static me.brynview.navidrohim.util.GeneralUtils.findOceanFloor;
+import static me.brynview.navidrohim.client.util.GeneralUtils.findOceanFloor;
 
 public class Compass
 {

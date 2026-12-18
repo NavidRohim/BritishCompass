@@ -2,7 +2,7 @@ package me.brynview.navidrohim.mixin.client;
 
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.DeathPin;
-import me.brynview.navidrohim.util.GeneralUtils;
+import me.brynview.navidrohim.client.util.GeneralUtils;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
