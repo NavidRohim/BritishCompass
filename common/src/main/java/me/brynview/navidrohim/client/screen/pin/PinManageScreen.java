@@ -95,6 +95,7 @@ public class PinManageScreen extends Screen implements DummyPin
     private int red = 255;
     private int green = 255;
     private int blue = 255;
+    private long timeDuration = 0;
 
     private String marker = "Pin label..";
 
@@ -188,6 +189,7 @@ public class PinManageScreen extends Screen implements DummyPin
 
         this.integerEditBox = new IntegerEditBox(mc.font, CommonComponents.EMPTY);
         this.integerEditBox.setWidth(125);
+        this.integerEditBox.setLongValue(timeDuration);
 
         SpriteIconButton selectFromCalenderButton = SpriteIconButton.builder(CommonComponents.EMPTY, (_) -> {
                     this.saveState();
@@ -281,6 +283,7 @@ public class PinManageScreen extends Screen implements DummyPin
         green = gBox.getIntValue();
         blue = bBox.getIntValue();
         marker = markerBox.getValue();
+        timeDuration = integerEditBox.getLongValue();
     }
 
     private void enterSelection()
