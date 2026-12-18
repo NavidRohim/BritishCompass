@@ -2,8 +2,8 @@ package me.brynview.navidrohim.client.hud.compass.entry.impl.renderers;
 
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.hud.compass.Compass;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.EntryAnimation;
+import me.brynview.navidrohim.client.api.entry.AbstractEntry;
+import me.brynview.navidrohim.client.api.entry.EntryAnimation;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.animations.FadeoutAnimation;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.animations.HighlightedAnimation;
 import me.brynview.navidrohim.client.util.ColorHelper;
@@ -57,7 +57,6 @@ public class EntryRenderer<T extends AbstractEntry>
     protected @Nullable EntryAnimation animation;
 
     protected final T owner;
-    protected final Compass compass;
     protected final Minecraft mc;
 
     private BlockPos entityVehicleBlockPos = BlockPos.ZERO;
@@ -70,7 +69,6 @@ public class EntryRenderer<T extends AbstractEntry>
     {
         this.owner = owner;
         this.mc = Minecraft.getInstance();
-        this.compass = Compass.getInstance();
     }
 
     public RenderState calculateState(Compass.CompassRenderContext context)

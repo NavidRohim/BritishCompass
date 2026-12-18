@@ -1,8 +1,8 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.animations;
 
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.EntryAnimation;
+import me.brynview.navidrohim.client.api.entry.AbstractEntry;
+import me.brynview.navidrohim.client.api.entry.EntryAnimation;
 import net.minecraft.util.Util;
 
 import java.util.function.Consumer;

@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.client.hud.compass.entry.entry;
+package me.brynview.navidrohim.client.api.entry;
 
 import java.util.function.Consumer;
 

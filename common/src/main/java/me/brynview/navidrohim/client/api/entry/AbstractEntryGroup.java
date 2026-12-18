@@ -1,7 +1,6 @@
-package me.brynview.navidrohim.client.hud.compass.entry.entry;
+package me.brynview.navidrohim.client.api.entry;
 
 import com.google.gson.JsonElement;
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;

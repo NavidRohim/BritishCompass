@@ -3,7 +3,7 @@ package me.brynview.navidrohim.client.integration.map;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
+import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapModIntegrationWaypointGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
 import me.brynview.navidrohim.client.integration.MapIntegration;

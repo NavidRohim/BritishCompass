@@ -4,8 +4,8 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
+import me.brynview.navidrohim.client.api.entry.AbstractEntry;
+import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
 
 import java.util.ArrayList;
 import java.util.HashMap;

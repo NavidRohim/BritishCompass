@@ -1,6 +1,6 @@
 package me.brynview.navidrohim.client.integration;
 
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
+import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapModIntegrationWaypointGroup;
 import net.minecraft.client.player.LocalPlayer;
 

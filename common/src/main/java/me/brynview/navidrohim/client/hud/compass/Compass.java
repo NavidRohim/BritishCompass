@@ -7,8 +7,8 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettin
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.entry.AbstractEntryGroup;
+import me.brynview.navidrohim.client.api.entry.AbstractEntry;
+import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
 import me.brynview.navidrohim.client.screen.pin.PinManageScreen;
 import me.brynview.navidrohim.client.screen.pin.PinSearchScreen;
@@ -34,6 +34,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 
@@ -70,6 +71,7 @@ public class Compass
         public final int y;
         public final int contentY;
 
+        public final @NotNull Minecraft mc;
         public final @NotNull LocalPlayer player;
         public final @NotNull Font font;
 
@@ -82,12 +84,23 @@ public class Compass
 
         public final boolean isTracking;
 
-        public CompassRenderContext(int width, int x, int y, float partialTick, float yaw, final @NotNull LocalPlayer player, final Compass compass, float zoom, boolean isTracking)
+        private CompassRenderContext(
+                int width,
+                int highlightArea,
+                int x,
+                int y,
+                float yaw,
+                final @NotNull LocalPlayer player,
+                float partialTick,
+                float zoom,
+                boolean isTracking
+        )
         {
+            this.mc = Minecraft.getInstance();
+            this.font = mc.font;
             this.isTracking = isTracking;
             this.player = player;
             this.partialTicks = partialTick;
-            this.font = compass.mc.font;
             this.zoom = zoom;
 
             this.compassWidth = width;
@@ -104,9 +117,8 @@ public class Compass
             this.contentY = y + Constants.LINE_HEIGHT_HALVED;
 
             this.yaw = yaw;
-            this.playerPosition = compass.mc.gameRenderer.mainCamera().position();
-
-            this.highlightArea = Math.min(HIGHLIGHT_BOUNDS * compass.displayZoom * 2, compassWidthHalf);
+            this.playerPosition = mc.gameRenderer.mainCamera().position();
+            this.highlightArea = highlightArea;
         }
 
         public String calculateDisplayableSpeed(Entity speedForEntity, boolean includeVerticalVector)
@@ -284,7 +296,8 @@ public class Compass
         float yaw = smoothYaw(mc.gameRenderer.mainCamera().yaw());
         boolean compassView = !(KeyHandler.ENTRY_HUD_KEY.isDown() || currentScreen instanceof PinSearchScreen || forcePinView);
 
-        context = new CompassRenderContext(compassWidth, x, y, partialTicks, yaw, player, this, zoomAmount, trackedPin != null);
+        int highlightArea = Math.min(HIGHLIGHT_BOUNDS * displayZoom * 2, compassWidth / 2);
+        context = new CompassRenderContext(compassWidth, highlightArea, x, y, yaw, player, partialTicks, zoomAmount, trackedPin != null);
 
         // Compass background
         drawBackground(guiGraphics);

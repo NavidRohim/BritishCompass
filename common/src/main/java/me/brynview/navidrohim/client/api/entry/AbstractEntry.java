@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.client.hud.compass.entry.entry;
+package me.brynview.navidrohim.client.api.entry;
 
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
@@ -7,6 +7,7 @@ import me.brynview.navidrohim.client.hud.compass.entry.TickableAndExpirable;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
 import me.brynview.navidrohim.client.util.ColorHelper;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.NotImplementedException;
@@ -29,8 +30,7 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
     protected final String level; // What dimension the entry was made in.
     protected final String entryId; // Unique entry ID. Not used for anything at the moment.
     protected final Map<String, String> customData;
-
-    protected static final Compass compass = Compass.getInstance();
+    protected final Minecraft minecraft = Minecraft.getInstance();
 
     protected EntryRenderer<?> renderer;
     protected EntrySettings settings;
@@ -170,7 +170,7 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
 
         for (String slot : slots)
         {
-            int slotWidth = compass.mc.font.width(slot);
+            int slotWidth = minecraft.font.width(slot);
             if (slotWidth > widestSlot)
             {
                 widestSlot = slotWidth;
