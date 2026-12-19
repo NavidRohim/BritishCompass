@@ -1,14 +1,15 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup;
 
 import me.brynview.navidrohim.client.ClientCommon;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
+import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
+import me.brynview.navidrohim.client.api.entry.settings.GroupSettings;
 import me.brynview.navidrohim.client.util.ColorHelper;
 import me.brynview.navidrohim.client.util.GeneralUtils;
 import net.minecraft.client.Minecraft;
@@ -62,21 +63,21 @@ public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry>
             }
 
             @Override
-            public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context, int x, float yRow)
+            public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context, int x, float yRow)
             {
                 TextureAtlasSprite sprite = atlas.getSprite(decoId);
                 guiGraphicsExtractor.blitSprite(GuiPipeline.OPAQUE_TEXTURED_BACKGROUND, sprite, x - 4, context.getYRowOnCompass(yRow) - 1, 8, 8);
             }
 
             @Override
-            public void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
+            public void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context)
             {
                 drawMarker(guiGraphicsExtractor, context, screenX, screenYRow);
                 drawDistance(guiGraphicsExtractor, context);
             }
 
             @Override
-            public void drawDistance(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
+            public void drawDistance(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext)
             {
                 if (MapEntryGroup.this.getSettings().getSetting(SHOW_INFO))
                 {
@@ -152,7 +153,7 @@ public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry>
     Only get the maps the player currently has at the start tick (When the player first activates the entry HUD)
      */
     @Override
-    public void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context)
+    public void startTick(@NotNull LocalPlayer player, CompassContext context)
     {
         Inventory inventory = player.getInventory();
         for (ItemStack itemStack : inventory)

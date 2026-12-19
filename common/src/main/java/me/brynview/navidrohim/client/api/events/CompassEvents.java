@@ -1,0 +1,16 @@
+package me.brynview.navidrohim.client.api.events;
+
+import com.mojang.serialization.Codec;
+import me.brynview.navidrohim.client.api.entry.AbstractEntry;
+import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
+import me.brynview.navidrohim.client.hud.compass.events.InternalEventDispatcher;
+
+public class CompassEvents
+{
+    public static final Event<AbstractEntry> ENTRY_ADDED = InternalEventDispatcher.ENTRY_ADDED.event();
+    public static final Event<AbstractEntry> ENTRY_REMOVED = InternalEventDispatcher.ENTRY_REMOVED.event();
+    public static final Event<AbstractEntry> ENTRY_EDITED = InternalEventDispatcher.ENTRY_EDITED.event();
+
+    public static final Event<Collector<Codec<AbstractEntry>>> REGISTER_ENTRY = InternalEventDispatcher.ENTRY_REGISTER.event();
+    public static final Event<Collector<AbstractEntryGroup<?>>> REGISTER_GROUP = InternalEventDispatcher.GROUP_REGISTER.event();
+}

@@ -1,7 +1,8 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.renderers;
 
 import me.brynview.navidrohim.BritishCompass;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.util.GeneralUtils;
 import me.brynview.navidrohim.client.util.MathHelper;
@@ -23,7 +24,7 @@ public class CharEntryRenderer extends EntryRenderer<AbstractEntry>
     }
 
     @Override
-    public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context, int x, float yRow)
+    public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context, int x, float yRow)
     {
 
         int renderX = MathHelper.centerWidthAroundX(charWidth, x) + 1;

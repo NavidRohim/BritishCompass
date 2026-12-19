@@ -3,9 +3,8 @@ package me.brynview.navidrohim.client.api.entry;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.Compass;
-import me.brynview.navidrohim.client.hud.compass.entry.TickableAndExpirable;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
+import me.brynview.navidrohim.client.api.entry.settings.GroupSettings;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -77,7 +76,13 @@ public abstract class AbstractEntryGroup<T extends AbstractEntry> implements Tic
         entries.clear();
     }
 
-    public void renderExtra(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context) {}
+    public void clean()
+    {
+        this.clearEntries();
+        this.pendingRemoved.clear();
+    }
+
+    public void renderExtra(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context) {}
 
     @Override
     public void endTick(@NotNull LocalPlayer player)
@@ -88,9 +93,9 @@ public abstract class AbstractEntryGroup<T extends AbstractEntry> implements Tic
     @Override
     public void tick(@NotNull LocalPlayer player)
     {
-        pendingRemoved.clear();
         getEntries().forEach(entry -> entry.tick(player));
         pendingRemoved.forEach(entries::remove);
+        pendingRemoved.clear();
     }
 
     @Override

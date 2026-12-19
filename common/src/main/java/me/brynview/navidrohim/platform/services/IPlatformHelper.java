@@ -1,7 +1,5 @@
 package me.brynview.navidrohim.platform.services;
 
-import me.brynview.navidrohim.Constants;
-
 public interface IPlatformHelper {
 
     /**
@@ -33,10 +31,5 @@ public interface IPlatformHelper {
      */
     default String getEnvironmentName() {
         return isDevelopmentEnvironment() ? "development" : "production";
-    }
-
-    default boolean isJMLoaded()
-    {
-        return isModLoaded(Constants.JM_MOD_ID);
     }
 }

@@ -1,16 +1,15 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.settings;
+package me.brynview.navidrohim.client.api.entry.settings;
 
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.brynview.navidrohim.BritishCompass;
-import me.brynview.navidrohim.Constants;
 import net.minecraft.world.phys.Vec2;
 
 import java.util.List;
 
-public class EntrySettings
+public final class EntrySettings
 {
 
     public static final EntrySettings ABSOLUTE_DEFAULTS = defaults();

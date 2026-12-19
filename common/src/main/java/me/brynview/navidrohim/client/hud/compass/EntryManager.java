@@ -10,6 +10,7 @@ import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.DimensionTime;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.RealTime;
+import me.brynview.navidrohim.client.hud.compass.events.InternalEventDispatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.nbt.*;
@@ -231,11 +232,15 @@ public class EntryManager
 
                 PROVIDERS_DIMENSION_SORTED.computeIfAbsent(entry.getLevel(), _ -> new HashMap<>()).put(id, entry);
                 PROVIDERS.put(id, entry);
+
+                InternalEventDispatcher.ENTRY_ADDED.fire(entry);
             }
         } else
         {
             PROVIDERS_DIMENSION_SORTED.computeIfAbsent(entry.getLevel(), _ -> new HashMap<>()).put(id, entry);
             PROVIDERS.put(id, entry);
+
+            InternalEventDispatcher.ENTRY_ADDED.fire(entry);
         }
     }
 
@@ -244,6 +249,8 @@ public class EntryManager
         highlightedEntry.removed();
         PROVIDERS.remove(highlightedEntry.getId());
         PROVIDERS_DIMENSION_SORTED.get(highlightedEntry.getLevel()).remove(highlightedEntry.getId());
+
+        InternalEventDispatcher.ENTRY_REMOVED.fire(highlightedEntry);
     }
 
     /*
@@ -270,8 +277,8 @@ public class EntryManager
         PROVIDERS.clear();
         PROVIDERS_DIMENSION_SORTED.forEach((_, subMap) -> subMap.clear());
 
-        PROVIDER_GROUPS.values().removeIf((g) -> !g.isBuiltIn());
-        PROVIDER_GROUPS_DIMENSION_SORTED.forEach((_, subSet) -> subSet.removeIf((g) -> !g.isBuiltIn()));
+        PROVIDER_GROUPS.values().forEach(AbstractEntryGroup::clean);
+        PROVIDER_GROUPS_DIMENSION_SORTED.forEach((_, subSet) -> subSet.forEach(AbstractEntryGroup::clean));
     }
 
     public static void registerPersistentPin(String key, Codec<? extends PinEntry> codec)

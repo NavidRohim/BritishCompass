@@ -1,6 +1,6 @@
-package me.brynview.navidrohim.client.hud.compass.entry;
+package me.brynview.navidrohim.client.api.entry;
 
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import net.minecraft.client.player.LocalPlayer;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,7 +14,7 @@ Possibilities are endless.
 public interface TickableAndExpirable
 {
     default void tick(@NotNull LocalPlayer player) {}
-    default void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context) {}
+    default void startTick(@NotNull LocalPlayer player, CompassContext context) {}
     default void endTick(@NotNull LocalPlayer player) {}
     default void removed() {}
 

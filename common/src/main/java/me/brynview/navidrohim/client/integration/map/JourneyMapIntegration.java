@@ -7,13 +7,12 @@ import journeymap.api.v2.common.event.ClientEventRegistry;
 import journeymap.api.v2.common.waypoint.Waypoint;
 import journeymap.api.v2.common.waypoint.WaypointFactory;
 import journeymap.api.v2.common.waypoint.WaypointGroup;
-import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapModIntegrationWaypointGroup;
-import me.brynview.navidrohim.client.integration.MapIntegration;
+import me.brynview.navidrohim.client.integration.map.groups.MapModIntegrationWaypointGroup;
+import me.brynview.navidrohim.client.integration.IntegrationHandler;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -27,10 +26,11 @@ public class JourneyMapIntegration implements IClientPlugin, MapIntegration
     private static final Component PINS_GROUP_DESC = Component.translatable("br.integration.jm.pins_group.description");
     private static final String GUID_KEY = "guid";
     private IClientAPI api;
+    private MapModIntegrationWaypointGroup waypointGroup;
 
     private boolean isActive()
     {
-        return ClientCommon.smartWaypointGroup.getSettings().enabled.getValue() && ClientCommon.smartWaypointGroup.getSettings().getSetting(MapModIntegrationWaypointGroup.PINS_IN_MAP);
+        return IntegrationHandler.mapModIntegrationWaypointGroup.getSettings().enabled.getValue() && IntegrationHandler.mapModIntegrationWaypointGroup.getSettings().getSetting(MapModIntegrationWaypointGroup.PINS_IN_MAP);
     }
 
     @Nullable
@@ -50,9 +50,15 @@ public class JourneyMapIntegration implements IClientPlugin, MapIntegration
     @Override
     public void initialize(final @NonNull IClientAPI jmClientApi)
     {
-        api = jmClientApi;
-        BritishCompass.registerMapIntegration(this);
-        ClientEventRegistry.MAPPING_EVENT.subscribe(Constants.MOD_ID, ClientCommon::mappingStart);
+        this.api = jmClientApi;
+        IntegrationHandler.setMapMod(this);
+        ClientEventRegistry.MAPPING_EVENT.subscribe(Constants.MOD_ID, (_) -> addPinsToMap());
+    }
+
+    @Override
+    public void init(MapModIntegrationWaypointGroup group)
+    {
+        this.waypointGroup = group;
     }
 
     @Override
@@ -60,7 +66,7 @@ public class JourneyMapIntegration implements IClientPlugin, MapIntegration
     {
         if (isActive())
         {
-            @Nullable WaypointGroup pinWaypointGroup = api.getWaypointGroupByName(Constants.MOD_ID, Constants.JM_PIN_GROUP_NAME);
+            @Nullable WaypointGroup pinWaypointGroup = api.getWaypointGroupByName(Constants.MOD_ID, IntegrationHandler.JM_PIN_GROUP_NAME);
             Waypoint pinWaypoint = WaypointFactory.createWaypoint(Constants.MOD_ID, BlockPos.containing(entry.getPosition()), entry.getLevel(), false);
             pinWaypoint.setColor(entry.getHighlightColor());
             pinWaypoint.setName(entry.getMarker());
@@ -121,7 +127,7 @@ public class JourneyMapIntegration implements IClientPlugin, MapIntegration
 
         if (isActive())
         {
-            WaypointGroup pinWaypointGroup = WaypointFactory.createWaypointGroup(Constants.MOD_ID, Constants.JM_PIN_GROUP_NAME);
+            WaypointGroup pinWaypointGroup = WaypointFactory.createWaypointGroup(Constants.MOD_ID, IntegrationHandler.JM_PIN_GROUP_NAME);
             pinWaypointGroup.setDescription(PINS_GROUP_DESC.getString());
             pinWaypointGroup.setPersistent(false);
             api.addWaypointGroup(pinWaypointGroup);
@@ -134,13 +140,13 @@ public class JourneyMapIntegration implements IClientPlugin, MapIntegration
     }
 
     @Override
-    public void addWaypointsToCompass(MapModIntegrationWaypointGroup group, LocalPlayer player)
+    public void addWaypointsToCompass(LocalPlayer player)
     {
         for (Waypoint waypoint : api.getAllWaypoints(player.level().dimension()))
         {
             if (!waypoint.getModId().equals(Constants.MOD_ID))
             {
-                group.addEntry(new MapModIntegrationWaypointGroup.WaypointEntry(waypoint.getX(), waypoint.getY(), waypoint.getZ(), waypoint.getName(), waypoint.getIconColor(), waypoint.getIconIdentifier(), group.getLevel()));
+                this.waypointGroup.addEntry(new MapModIntegrationWaypointGroup.WaypointEntry(waypoint.getX(), waypoint.getY(), waypoint.getZ(), waypoint.getName(), waypoint.getIconColor(), waypoint.getIconIdentifier(), this.waypointGroup.getLevel()));
             }
         }
     }

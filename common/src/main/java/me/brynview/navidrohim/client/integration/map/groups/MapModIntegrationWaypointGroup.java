@@ -1,12 +1,12 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup;
+package me.brynview.navidrohim.client.integration.map.groups;
 
-import me.brynview.navidrohim.BritishCompass;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
+import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
+import me.brynview.navidrohim.client.api.entry.settings.GroupSettings;
+import me.brynview.navidrohim.client.integration.map.MapIntegration;
 import me.brynview.navidrohim.client.util.MathHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -37,7 +37,7 @@ public class MapModIntegrationWaypointGroup extends AbstractEntryGroup<MapModInt
             }
 
             @Override
-            public void drawDecoration(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
+            public void drawDecoration(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext)
             {
                 if (icon != null)
                 {
@@ -79,17 +79,25 @@ public class MapModIntegrationWaypointGroup extends AbstractEntryGroup<MapModInt
         }
     }
 
-    public MapModIntegrationWaypointGroup(@Nullable ResourceKey<Level> level)
+    private MapIntegration mapMod;
+
+    public MapModIntegrationWaypointGroup(@Nullable ResourceKey<Level> level, MapIntegration mapMod)
     {
         super(level, new GroupSettings().addSetting(WAYPOINTS_IN_COMPASS).addSetting(PINS_IN_MAP));
+        this.mapMod = mapMod;
+    }
+
+    public void setMapMod(MapIntegration mapMod)
+    {
+        this.mapMod = mapMod;
     }
 
     @Override
-    public void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context)
+    public void startTick(@NotNull LocalPlayer player, CompassContext context)
     {
         if (settings.getSetting(WAYPOINTS_IN_COMPASS))
         {
-            BritishCompass.getJMIntegration().addWaypointsToCompass(this, player);
+            mapMod.addWaypointsToCompass(player);
         }
     }
 

@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.animations;
+package me.brynview.navidrohim.client.api.entry.animations;
 
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
@@ -7,20 +7,19 @@ import net.minecraft.util.Util;
 
 import java.util.function.Consumer;
 
-public class HighlightedAnimation implements EntryAnimation
+public class FadeoutAnimation implements EntryAnimation
 {
 
-    private static final float ANIMATION_DURATION = 1.0F; // seconds
-    private static final double ANIMATION_STEEPNESS = 2.0; // higher = snappier start, longer tail
+    private static final float ANIMATION_DURATION = 0.4F;
+
+    private final Consumer<Double> lerpChangeCallback;
+    private final AbstractEntry owner;
 
     private float totalAnimationTime = 0.0F;
     private long oldNow = 0;
     private boolean hasFinished = false;
 
-    private final Consumer<Double> lerpChangeCallback;
-    private final AbstractEntry owner;
-
-    public HighlightedAnimation(Consumer<Double> lerpChangeCallback, AbstractEntry owner)
+    public FadeoutAnimation(Consumer<Double> lerpChangeCallback, AbstractEntry owner)
     {
         this.lerpChangeCallback = lerpChangeCallback;
         this.owner = owner;
@@ -29,13 +28,13 @@ public class HighlightedAnimation implements EntryAnimation
     @Override
     public AbstractEntry getEntryOwner()
     {
-        return owner;
+        return this.owner;
     }
 
     @Override
     public Consumer<Double> lerpChangeCallback()
     {
-        return lerpChangeCallback;
+        return this.lerpChangeCallback;
     }
 
     @Override
@@ -54,9 +53,8 @@ public class HighlightedAnimation implements EntryAnimation
 
         // Exponential ease-out: fast at the start, slowing as it approaches 1.
         // Normalised by 1 - 2^-k so it lands exactly on 1 at the end of the duration.
-        float percentageFinished = Math.clamp(totalAnimationTime / ANIMATION_DURATION, 0.0F, 1.0F);
-        double animationProgression = (1.0 - Math.pow(2.0, -ANIMATION_STEEPNESS * percentageFinished)) / (1.0 - Math.pow(2.0, -ANIMATION_STEEPNESS));
-        this.lerpChangeCallback().accept(animationProgression);
+        double percentageFinished = Math.clamp(totalAnimationTime / ANIMATION_DURATION, 0.0F, 1.0F);
+        this.lerpChangeCallback().accept(percentageFinished);
 
         if (remainingTime < 0.01F)
         {

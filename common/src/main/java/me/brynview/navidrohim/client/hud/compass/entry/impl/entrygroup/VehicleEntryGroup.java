@@ -1,11 +1,11 @@
 package me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup;
 
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
+import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
+import me.brynview.navidrohim.client.api.entry.settings.GroupSettings;
 import me.brynview.navidrohim.client.util.ColorHelper;
 import me.brynview.navidrohim.client.util.GeneralUtils;
 import net.minecraft.client.Minecraft;
@@ -58,20 +58,20 @@ public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.Vehi
             }
 
             @Override
-            public void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
+            public void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context)
             {
                 drawMarker(guiGraphicsExtractor, context, screenX, screenYRow);
                 drawSpeed(guiGraphicsExtractor, context);
             }
 
             @Override
-            public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context, int x, float yRow)
+            public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context, int x, float yRow)
             {
                 TextureAtlasSprite vehicleSprite = atlas.getSprite(texture);
                 guiGraphicsExtractor.blitSprite(GuiPipeline.OPAQUE_TEXTURED_BACKGROUND, vehicleSprite, x - 5, context.getYOnRowCentered(yRow, SPRITE_SIZE), SPRITE_SIZE, SPRITE_SIZE);
             }
 
-            private void drawSpeed(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
+            private void drawSpeed(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext)
             {
                 String displayableSpeed = compassRenderContext.calculateDisplayableSpeed(vehicle, false);
                 if (!displayableSpeed.equals("0m/s"))
@@ -118,7 +118,7 @@ public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.Vehi
     }
 
     @Override
-    public void startTick(@NotNull LocalPlayer player, Compass.CompassRenderContext context)
+    public void startTick(@NotNull LocalPlayer player, CompassContext context)
     {
         currentlyRiddenVehicle = player.getVehicle();
         GeneralUtils.getEntitiesInView(player, VehicleEntity.class, context.partialTicks, 20).forEach(entity ->
@@ -144,7 +144,7 @@ public class VehicleEntryGroup extends AbstractEntryGroup<VehicleEntryGroup.Vehi
     }
 
     @Override
-    public void renderExtra(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
+    public void renderExtra(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context)
     {
         if (currentlyRiddenVehicle != null && !context.isTracking)
         {

@@ -3,11 +3,11 @@ package me.brynview.navidrohim.client.hud.compass.entry.impl.pins;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.hud.compass.entry.TimeKeeper;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
+import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
 import me.brynview.navidrohim.client.util.ColorHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -35,14 +35,14 @@ public class LastSleptBedPin extends TimedPin
         }
 
         @Override
-        public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext, int x, float yRow)
+        public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext, int x, float yRow)
         {
             int y = compassRenderContext.getYOnRowCentered(0, bedSquare);
             guiGraphicsExtractor.blitSprite(GuiPipeline.OPAQUE_TEXTURED_BACKGROUND, RED_BED, screenX - bedSquareHalf, y, bedSquare, bedSquare);
         }
 
         @Override
-        public void drawDecoration(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
+        public void drawDecoration(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext)
         {
 
         }

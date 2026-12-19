@@ -1,15 +1,14 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.settings;
+package me.brynview.navidrohim.client.api.entry.settings;
 
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
-import java.security.Provider;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public class OptionWrapper<T>
+public final class OptionWrapper<T>
 {
     private T value;
     private final Tooltip optionDescription;

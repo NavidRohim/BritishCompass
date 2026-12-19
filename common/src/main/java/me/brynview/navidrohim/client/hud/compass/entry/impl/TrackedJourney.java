@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.phys.Vec3;
 
-public class TrackedJourney
+public final class TrackedJourney
 {
     public static final Codec<TrackedJourney> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(

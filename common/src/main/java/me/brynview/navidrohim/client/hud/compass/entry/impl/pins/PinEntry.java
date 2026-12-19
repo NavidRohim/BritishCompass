@@ -2,11 +2,12 @@ package me.brynview.navidrohim.client.hud.compass.entry.impl.pins;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.hud.compass.Compass;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
+import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
 import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
@@ -82,7 +83,7 @@ public class PinEntry extends AbstractEntry
         this.renderer.onUnfocus();
     }
 
-    public void drawJourneyInfo(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context, boolean viewingCompass)
+    public void drawJourneyInfo(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context, boolean viewingCompass)
     {
         getRenderer().calculateState(context);
         int progressPercentage = (int) getJourney().getJourneyProgress(context.playerPosition);

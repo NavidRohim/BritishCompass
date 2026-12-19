@@ -1,11 +1,11 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.renderers;
+package me.brynview.navidrohim.client.api.entry.renderer;
 
 import me.brynview.navidrohim.BritishCompass;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.EntryAnimation;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.animations.FadeoutAnimation;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.animations.HighlightedAnimation;
+import me.brynview.navidrohim.client.api.entry.animations.FadeoutAnimation;
+import me.brynview.navidrohim.client.api.entry.animations.HighlightedAnimation;
 import me.brynview.navidrohim.client.util.ColorHelper;
 import me.brynview.navidrohim.client.util.MathHelper;
 import net.minecraft.client.Minecraft;
@@ -71,7 +71,7 @@ public class EntryRenderer<T extends AbstractEntry>
         this.mc = Minecraft.getInstance();
     }
 
-    public RenderState calculateState(Compass.CompassRenderContext context)
+    public RenderState calculateState(CompassContext context)
     {
         RenderState state;
 
@@ -200,7 +200,7 @@ public class EntryRenderer<T extends AbstractEntry>
         return getRenderState() == RenderState.TRACKED || getRenderState() == RenderState.FOCUSED;
     }
 
-    public void draw(GuiGraphicsExtractor guiGraphicsExtractor, @NotNull LocalPlayer player, boolean shouldStartTick,  Compass.CompassRenderContext context)
+    public void draw(GuiGraphicsExtractor guiGraphicsExtractor, @NotNull LocalPlayer player, boolean shouldStartTick,  CompassContext context)
     {
         // Check if the entry should be rendered and the entry dimension matches the players current dimension
         if (!owner.shouldRender() || getRenderState() == RenderState.NONE)
@@ -216,7 +216,7 @@ public class EntryRenderer<T extends AbstractEntry>
         drawRawEntry(guiGraphicsExtractor, context);
     }
 
-    protected @NonNull String getDisplayableMarker(AbstractEntry entryRenderable, Compass.CompassRenderContext context, boolean smart, int compassX)
+    protected @NonNull String getDisplayableMarker(AbstractEntry entryRenderable, CompassContext context, boolean smart, int compassX)
     {
         // Draw entry marker
         String displayableMarker;
@@ -253,7 +253,7 @@ public class EntryRenderer<T extends AbstractEntry>
         return displayableMarker;
     }
 
-    protected void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
+    protected void drawRawEntry(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context)
     {
         drawMarker(guiGraphicsExtractor, context, screenX, screenYRow - 1);
         if (shouldTakePriority())
@@ -264,7 +264,7 @@ public class EntryRenderer<T extends AbstractEntry>
         drawDebug(guiGraphicsExtractor, context);
     }
 
-    private void drawDebug(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext context)
+    private void drawDebug(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext context)
     {
         if (BritishCompass.getConfig().debug() && shouldTakePriority())
         {
@@ -272,13 +272,13 @@ public class EntryRenderer<T extends AbstractEntry>
         }
     }
 
-    public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext, int x, float yRow)
+    public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext, int x, float yRow)
     {
         int renderY = compassRenderContext.getYRowOnCompass(yRow, MAX_FOCUS_SCALE) - 1;
         drawMarker(guiGraphicsExtractor, compassRenderContext, x, renderY);
     }
 
-    public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, @Nullable Compass.CompassRenderContext compassRenderContext, int x, int y)
+    public void drawMarker(GuiGraphicsExtractor guiGraphicsExtractor, @Nullable CompassContext compassRenderContext, int x, int y)
     {
         String displayableMarker = compassRenderContext != null ? getDisplayableMarker(owner, compassRenderContext, owner.getMarker().length() <= 15, screenX) : owner.getMarker();
 
@@ -319,7 +319,7 @@ public class EntryRenderer<T extends AbstractEntry>
         }
     }
 
-    public void drawProgressAndInfo(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext, int x, int yRow, int progress)
+    public void drawProgressAndInfo(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext, int x, int yRow, int progress)
     {
         String displayable = String.valueOf(progress);
 
@@ -346,7 +346,7 @@ public class EntryRenderer<T extends AbstractEntry>
         guiGraphicsExtractor.text(mc.font, displayable, x, compassRenderContext.getYRowOnCompass(yRow), renderColour);
     }
 
-    public void drawDistance(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
+    public void drawDistance(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext)
     {
         // If in view, render the distance from entry and if the player should go up or down to reach it
         Vec3 playerPos = compassRenderContext.playerPosition;
@@ -379,7 +379,7 @@ public class EntryRenderer<T extends AbstractEntry>
         }
     }
 
-    public void drawDecoration(GuiGraphicsExtractor guiGraphicsExtractor, Compass.CompassRenderContext compassRenderContext)
+    public void drawDecoration(GuiGraphicsExtractor guiGraphicsExtractor, CompassContext compassRenderContext)
     {
         guiGraphicsExtractor.verticalLine(screenX, compassRenderContext.getYRowOnCompass(screenYRow) - 2, compassRenderContext.getYRowOnCompass(screenYRow + 0.5), renderColour);
     }

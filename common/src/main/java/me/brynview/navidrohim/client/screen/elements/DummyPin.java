@@ -2,8 +2,8 @@ package me.brynview.navidrohim.client.screen.elements;
 
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.hud.compass.Compass;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
+import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
 import me.brynview.navidrohim.client.util.ColorHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

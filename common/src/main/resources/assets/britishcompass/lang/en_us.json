@@ -63,10 +63,10 @@
 
   "br.group_options.enabled.name": "Enabled",
   "br.group_options.enabled.description": "If this smart pin group is enabled.",
-  "br.group_options.compass_to_jm.name": "Show pins in JourneyMap",
-  "br.group_options.compass_to_jm.description": "If to show compass pins in JourneyMap as waypoints. When changing this value, you may have to leave and join back.",
-  "br.group_options.jm_to_compass.name": "Show JourneyMap waypoints on compass",
-  "br.group_options.jm_to_compass.description": "If to show JourneyMap waypoints on the compass.",
+  "br.group_options.compass_to_jm.name": "Show compass pins in map",
+  "br.group_options.compass_to_jm.description": "If to show compass pins in Xaero / JourneyMap as waypoints. When changing this value, you may have to leave and join back.",
+  "br.group_options.jm_to_compass.name": "Show map waypoints on compass",
+  "br.group_options.jm_to_compass.description": "If to show Xaero / JourneyMap waypoints on the compass as pins.",
 
   "br.group_options.minecarts.name": "Show minecarts",
   "br.group_options.minecarts.description": "If Minecarts (or subtypes thereof, I.E. furnace minecart, chest minecart, etc) will be shown on the compass.",
@@ -84,8 +84,8 @@
   "br.smart_groups.map_group.description": "Settings regarding held maps showing on the compass.",
   "br.smart_groups.vehicle_group.name": "Vehicles",
   "br.smart_groups.vehicle_group.description": "Settings regarding vehicles on the compass. (Minecarts, boats)",
-  "br.smart_groups.waypoint_group.name": "JourneyMap Waypoints",
-  "br.smart_groups.waypoint_group.description": "Settings regarding JourneyMap integration.",
+  "br.smart_groups.waypoint_group.name": "Map Waypoint Integration",
+  "br.smart_groups.waypoint_group.description": "Settings regarding Xaero / JourneyMap waypoint integration.",
 
   "br.pin_creation_screen.colour_picker.tooltip": "Pick colour from game window.",
   "br.pin_creation_screen.press_any_to_exit": "Press any key to exit colour picker. Click to select colour.",

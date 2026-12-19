@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.settings;
+package me.brynview.navidrohim.client.api.entry.settings;
 
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class GroupSettings
+public final class GroupSettings
 {
     public record GroupSetting<T>(String valueName, T defaultValue) {}
 

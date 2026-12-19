@@ -1,11 +1,13 @@
-package me.brynview.navidrohim.client.integration;
+package me.brynview.navidrohim.client.integration.map;
 
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapModIntegrationWaypointGroup;
+import me.brynview.navidrohim.client.integration.map.groups.MapModIntegrationWaypointGroup;
 import net.minecraft.client.player.LocalPlayer;
 
 public interface MapIntegration
 {
+    void init(MapModIntegrationWaypointGroup group);
+
     default void addWaypoint(AbstractEntry entry) {}
 
     default void editWaypoint(AbstractEntry entry) {}
@@ -18,5 +20,5 @@ public interface MapIntegration
 
     default void addPinsToMap() {}
 
-    default void addWaypointsToCompass(MapModIntegrationWaypointGroup group, LocalPlayer localPlayer) {}
+    default void addWaypointsToCompass(LocalPlayer localPlayer) {}
 }

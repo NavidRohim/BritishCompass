@@ -2,10 +2,8 @@ package me.brynview.navidrohim.client.api.entry;
 
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.Compass;
-import me.brynview.navidrohim.client.hud.compass.entry.TickableAndExpirable;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.renderers.EntryRenderer;
+import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
+import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
 import me.brynview.navidrohim.client.util.ColorHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -55,12 +53,13 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
             this.entryId = "%s.".formatted(getType());
         } else
         {
-            this.entryId = "%s.%s.%s.%s.%s".formatted(getType(), (int) this.getPosition().x, (int) this.getPosition().y, (int) this.getPosition().z, level);
+            this.entryId = "%s.%s.%s.%s.%s".formatted(getType(), (int) position.x, (int) position.y, (int) position.z, level);
             // If singleton, it is just the class name so it can be overridden.
         }
 
         this.setHighlightColor(colour);
         this.setMarker(marker);
+        this.renderer = new EntryRenderer<>(this);
     }
 
     public AbstractEntry(Vec3 position, String level, String marker, int colour, EntrySettings settings)
@@ -141,12 +140,6 @@ public abstract class AbstractEntry implements TickableAndExpirable, Comparable<
         this.highlightColor = highlightColor;
         this.highlightBgColour = ColorHelper.getBackgroundColour(highlightColor);
         this.defaultColour = ColorHelper.shiftColourToOpacity(highlightColor, 170);
-    }
-
-    @Override
-    public void removed()
-    {
-        BritishCompass.getJMIntegration().removeWaypoint(this);
     }
 
     protected List<String> getInfoSlots()

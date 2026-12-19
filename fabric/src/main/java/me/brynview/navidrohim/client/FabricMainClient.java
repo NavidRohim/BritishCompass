@@ -3,8 +3,8 @@ package me.brynview.navidrohim.client;
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.integration.IntegrationHandler;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
-import me.brynview.navidrohim.platform.Services;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -33,14 +33,13 @@ public class FabricMainClient implements ClientModInitializer
             LocalPlayer player = Minecraft.getInstance().player;
             ClientCommon.tickClient(player);
         });
-        ClientLifecycleEvents.CLIENT_STARTED.register((_) -> ClientCommon.initNativeEntryGroups());
+        ClientLifecycleEvents.CLIENT_STARTED.register((_) ->
+        {
+            IntegrationHandler.initIntegration();
+            ClientCommon.initNativeEntryGroups();
+        });
         initKeybinds();
         ClientCommon.init();
-
-        if (Services.PLATFORM.isJMLoaded())
-        {
-
-        }
     }
 
 

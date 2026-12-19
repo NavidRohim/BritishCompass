@@ -4,9 +4,8 @@ import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.hud.compass.EntryManager;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup.MapModIntegrationWaypointGroup;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.settings.GroupSettings;
-import me.brynview.navidrohim.client.integration.MapIntegration;
+import me.brynview.navidrohim.client.integration.map.groups.MapModIntegrationWaypointGroup;
+import me.brynview.navidrohim.client.api.entry.settings.GroupSettings;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
@@ -24,6 +23,7 @@ public class XaerosIntegration implements MapIntegration
 {
     private static final Identifier PINS = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "pins");
 
+    private MapModIntegrationWaypointGroup group;
     private @Nullable MinimapWorld activeWorld;
     private boolean exportingPins;
 
@@ -50,10 +50,10 @@ public class XaerosIntegration implements MapIntegration
             world = null;
         }
 
-        GroupSettings settings = ClientCommon.smartWaypointGroup.getSettings();
+        GroupSettings settings = group.getSettings();
         boolean enabled = settings.enabled.getValue() && settings.getSetting(MapModIntegrationWaypointGroup.PINS_IN_MAP);
 
-        if (world == activeWorld && enabled == exportingPins)
+        if (world == activeWorld && enabled == enabled)
         {
             return;
         }
@@ -76,6 +76,12 @@ public class XaerosIntegration implements MapIntegration
     private ThirdPartyWaypoints getOurWaypoints(MinimapWorld world)
     {
         return world.getContainer().getThirdPartyWaypointManager().get(PINS);
+    }
+
+    @Override
+    public void init(MapModIntegrationWaypointGroup group)
+    {
+        this.group = group;
     }
 
     @Override
@@ -132,7 +138,7 @@ public class XaerosIntegration implements MapIntegration
     }
 
     @Override
-    public void addWaypointsToCompass(MapModIntegrationWaypointGroup group, LocalPlayer localPlayer)
+    public void addWaypointsToCompass(LocalPlayer localPlayer)
     {
         if (activeWorld == null)
         {
