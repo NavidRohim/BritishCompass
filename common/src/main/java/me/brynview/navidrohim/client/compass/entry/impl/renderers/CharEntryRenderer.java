@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.renderers;
+package me.brynview.navidrohim.client.compass.entry.impl.renderers;
 
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.client.api.entry.compass.CompassContext;

@@ -1,12 +1,12 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.pins;
+package me.brynview.navidrohim.client.compass.entry.impl.pins;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.compass.Compass;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
+import me.brynview.navidrohim.client.compass.entry.impl.TrackedJourney;
 import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.NbtOps;

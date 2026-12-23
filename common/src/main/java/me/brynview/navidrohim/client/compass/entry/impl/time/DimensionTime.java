@@ -1,9 +1,8 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.time;
+package me.brynview.navidrohim.client.compass.entry.impl.time;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import me.brynview.navidrohim.Constants;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

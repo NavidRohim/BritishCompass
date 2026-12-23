@@ -1,9 +1,9 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.time;
+package me.brynview.navidrohim.client.compass.entry.impl.time;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import me.brynview.navidrohim.client.hud.compass.entry.TimeKeeper;
+import me.brynview.navidrohim.client.compass.entry.TimeKeeper;
 import net.minecraft.client.player.LocalPlayer;
 import org.jetbrains.annotations.NotNull;
 

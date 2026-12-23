@@ -1,11 +1,11 @@
-package me.brynview.navidrohim.client.hud.compass.entry;
+package me.brynview.navidrohim.client.compass.entry;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import me.brynview.navidrohim.client.hud.compass.EntryManager;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.time.DimensionTime;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.time.RealTime;
+import me.brynview.navidrohim.client.compass.EntryManager;
+import me.brynview.navidrohim.client.compass.entry.impl.time.DimensionTime;
+import me.brynview.navidrohim.client.compass.entry.impl.time.GameTime;
+import me.brynview.navidrohim.client.compass.entry.impl.time.RealTime;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;

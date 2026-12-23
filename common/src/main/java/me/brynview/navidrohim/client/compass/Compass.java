@@ -1,13 +1,13 @@
-package me.brynview.navidrohim.client.hud.compass;
+package me.brynview.navidrohim.client.compass;
 
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.LastSleptBedPin;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.LastSleptBedPin;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
@@ -581,11 +581,6 @@ public class Compass
         return INSTANCE;
     }
 
-    public static void addEntry(AbstractEntry provider)
-    {
-        EntryManager.addEntry(provider);
-    }
-
     public static void cleanupAndReset()
     {
         EntryManager.savePins();
@@ -605,6 +600,6 @@ public class Compass
 
     public static void wakeEvent(LivingEntity entity)
     {
-        addEntry(new LastSleptBedPin(GeneralUtils.getDimensionFromPlayer(entity), entity.position()));
+        EntryManager.addEntry(new LastSleptBedPin(GeneralUtils.getDimensionFromPlayer(entity), entity.position()));
     }
 }

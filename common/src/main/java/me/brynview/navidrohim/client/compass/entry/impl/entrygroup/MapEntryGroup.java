@@ -1,13 +1,14 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup;
+package me.brynview.navidrohim.client.compass.entry.impl.entrygroup;
 
 import me.brynview.navidrohim.client.ClientCommon;
 import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.compass.Compass;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
+import me.brynview.navidrohim.client.compass.EntryManager;
+import me.brynview.navidrohim.client.compass.entry.impl.TrackedJourney;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.PinEntry;
 import me.brynview.navidrohim.client.api.entry.renderer.EntryRenderer;
 import me.brynview.navidrohim.client.api.entry.settings.GroupSettings;
 import me.brynview.navidrohim.client.util.ColorHelper;
@@ -137,7 +138,7 @@ public class MapEntryGroup extends AbstractEntryGroup<MapEntryGroup.MapEntry>
                 if (MapEntryGroup.this.getSettings().getSetting(PLACE_PIN_ON_ARRIVAL) && !mapItem.getOrDefault(ClientCommon.PLACED_PIN, false))
                 {
                     mapItem.set(ClientCommon.PLACED_PIN, true);
-                    Compass.addEntry(new PinEntry(mapItem.getItemName().getString() + " (#%s)".formatted(mapId), GeneralUtils.getDimensionFromPlayer(player), position, highlightColor, EntrySettings.builtin().setPersistent(false), TrackedJourney.empty()));
+                    EntryManager.addEntry(new PinEntry(mapItem.getItemName().getString() + " (#%s)".formatted(mapId), GeneralUtils.getDimensionFromPlayer(player), position, highlightColor, EntrySettings.builtin().setPersistent(false), TrackedJourney.empty()));
                 }
             }
         }

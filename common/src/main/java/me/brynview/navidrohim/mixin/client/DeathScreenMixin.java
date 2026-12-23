@@ -1,7 +1,8 @@
 package me.brynview.navidrohim.mixin.client;
 
-import me.brynview.navidrohim.client.hud.compass.Compass;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.DeathPin;
+import me.brynview.navidrohim.client.compass.Compass;
+import me.brynview.navidrohim.client.compass.EntryManager;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.DeathPin;
 import me.brynview.navidrohim.client.util.GeneralUtils;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -27,6 +28,6 @@ public class DeathScreenMixin
     @Inject(method = "mouseClicked", at = @At("TAIL"))
     private void handlePlayerDeath(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir)
     {
-        Compass.addEntry(new DeathPin(player.position(), GeneralUtils.getDimensionFromPlayer(player)));
+        EntryManager.addEntry(new DeathPin(player.position(), GeneralUtils.getDimensionFromPlayer(player)));
     }
 }

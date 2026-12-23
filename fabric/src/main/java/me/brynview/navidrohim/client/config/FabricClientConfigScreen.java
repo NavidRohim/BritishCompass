@@ -2,7 +2,7 @@ package me.brynview.navidrohim.client.config;
 
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
-import me.brynview.navidrohim.client.hud.compass.EntryManager;
+import me.brynview.navidrohim.client.compass.EntryManager;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
 import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
 import me.brynview.navidrohim.client.api.entry.settings.GroupSettings;

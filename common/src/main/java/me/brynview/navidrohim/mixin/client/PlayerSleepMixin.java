@@ -1,7 +1,6 @@
 package me.brynview.navidrohim.mixin.client;
 
-import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.compass.Compass;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.LivingEntity;

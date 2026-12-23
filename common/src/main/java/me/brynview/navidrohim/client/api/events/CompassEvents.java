@@ -3,7 +3,7 @@ package me.brynview.navidrohim.client.api.events;
 import com.mojang.serialization.Codec;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.hud.compass.events.InternalEventDispatcher;
+import me.brynview.navidrohim.client.compass.events.InternalEventDispatcher;
 
 public class CompassEvents
 {
@@ -13,4 +13,10 @@ public class CompassEvents
 
     public static final Event<Collector<Codec<AbstractEntry>>> REGISTER_ENTRY = InternalEventDispatcher.ENTRY_REGISTER.event();
     public static final Event<Collector<AbstractEntryGroup<?>>> REGISTER_GROUP = InternalEventDispatcher.GROUP_REGISTER.event();
+
+    @FunctionalInterface
+    public interface Collector<T>
+    {
+        void add(T ins);
+    }
 }

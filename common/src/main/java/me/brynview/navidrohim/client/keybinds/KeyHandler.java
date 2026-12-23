@@ -2,7 +2,7 @@ package me.brynview.navidrohim.client.keybinds;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.Compass;
+import me.brynview.navidrohim.client.compass.Compass;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.util.ColorHelper;
 import net.minecraft.client.KeyMapping;

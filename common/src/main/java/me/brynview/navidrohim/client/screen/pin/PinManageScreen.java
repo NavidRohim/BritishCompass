@@ -9,15 +9,15 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.device.GpuDevice;
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.Compass;
-import me.brynview.navidrohim.client.hud.compass.EntryManager;
+import me.brynview.navidrohim.client.compass.Compass;
+import me.brynview.navidrohim.client.compass.EntryManager;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.settings.EntrySettings;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.TrackedJourney;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.TimedPin;
-import me.brynview.navidrohim.client.hud.compass.entry.TimeKeeper;
-import me.brynview.navidrohim.client.hud.compass.events.InternalEventDispatcher;
+import me.brynview.navidrohim.client.compass.entry.impl.TrackedJourney;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.PinEntry;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.TimedPin;
+import me.brynview.navidrohim.client.compass.entry.TimeKeeper;
+import me.brynview.navidrohim.client.compass.events.InternalEventDispatcher;
 import me.brynview.navidrohim.client.screen.DatePicker;
 import me.brynview.navidrohim.client.screen.elements.DummyPin;
 import me.brynview.navidrohim.client.screen.elements.impl.ColourEditBox;
@@ -264,7 +264,7 @@ public class PinManageScreen extends Screen implements DummyPin
             newEntry = new TimedPin(pinMarker(), level, finalPos, pinColour(), settings, TrackedJourney.empty(), chosenMethod);
         }
 
-        Compass.addEntry(newEntry);
+        EntryManager.addEntry(newEntry);
     }
 
     private void edit()

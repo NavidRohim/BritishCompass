@@ -1,9 +1,9 @@
-package me.brynview.navidrohim.client.hud.compass.events;
+package me.brynview.navidrohim.client.compass.events;
 
 import com.mojang.serialization.Codec;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.api.events.Collector;
+import me.brynview.navidrohim.client.api.events.CompassEvents;
 import me.brynview.navidrohim.client.api.events.Event;
 
 import java.util.ArrayList;
@@ -17,8 +17,8 @@ public final class InternalEventDispatcher<T>
     public static final InternalEventDispatcher<AbstractEntry> ENTRY_EDITED = new InternalEventDispatcher<>();
     public static final InternalEventDispatcher<AbstractEntry> ENTRY_REMOVED = new InternalEventDispatcher<>();
 
-    public static final InternalEventDispatcher<Collector<AbstractEntryGroup<?>>> GROUP_REGISTER = new InternalEventDispatcher<>();
-    public static final InternalEventDispatcher<Collector<Codec<AbstractEntry>>> ENTRY_REGISTER = new InternalEventDispatcher<>();
+    public static final InternalEventDispatcher<CompassEvents.Collector<AbstractEntryGroup<?>>> GROUP_REGISTER = new InternalEventDispatcher<>();
+    public static final InternalEventDispatcher<CompassEvents.Collector<Codec<AbstractEntry>>> ENTRY_REGISTER = new InternalEventDispatcher<>();
 
     private final List<Consumer<T>> listeners = new ArrayList<>();
 

@@ -1,4 +1,4 @@
-package me.brynview.navidrohim.client.hud.compass.entry.impl.entrygroup;
+package me.brynview.navidrohim.client.compass.entry.impl.entrygroup;
 
 import me.brynview.navidrohim.client.api.entry.compass.CompassContext;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;

@@ -1,16 +1,16 @@
-package me.brynview.navidrohim.client.hud.compass;
+package me.brynview.navidrohim.client.compass;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import me.brynview.navidrohim.Constants;
-import me.brynview.navidrohim.client.hud.compass.entry.TimeKeeper;
+import me.brynview.navidrohim.client.compass.entry.TimeKeeper;
 import me.brynview.navidrohim.client.api.entry.AbstractEntry;
 import me.brynview.navidrohim.client.api.entry.AbstractEntryGroup;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.pins.PinEntry;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.time.DimensionTime;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.time.GameTime;
-import me.brynview.navidrohim.client.hud.compass.entry.impl.time.RealTime;
-import me.brynview.navidrohim.client.hud.compass.events.InternalEventDispatcher;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.PinEntry;
+import me.brynview.navidrohim.client.compass.entry.impl.time.DimensionTime;
+import me.brynview.navidrohim.client.compass.entry.impl.time.GameTime;
+import me.brynview.navidrohim.client.compass.entry.impl.time.RealTime;
+import me.brynview.navidrohim.client.compass.events.InternalEventDispatcher;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.nbt.*;
@@ -228,6 +228,7 @@ public class EntryManager
                 if (oldSingleton != null)
                 {
                     oldSingleton.removed();
+                    InternalEventDispatcher.ENTRY_REMOVED.fire(oldSingleton);
                 }
 
                 PROVIDERS_DIMENSION_SORTED.computeIfAbsent(entry.getLevel(), _ -> new HashMap<>()).put(id, entry);
