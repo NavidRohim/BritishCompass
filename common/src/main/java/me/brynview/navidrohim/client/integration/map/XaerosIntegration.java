@@ -26,6 +26,12 @@ public class XaerosIntegration implements MapIntegration
     private @Nullable MinimapWorld activeWorld;
     private boolean exportingPins;
 
+    @Override
+    public String getName()
+    {
+        return "Xaeros";
+    }
+
     @Nullable
     private MinimapWorld getCurrentWorld()
     {

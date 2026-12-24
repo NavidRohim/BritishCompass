@@ -21,4 +21,6 @@ public interface MapIntegration
     default void addPinsToMap() {}
 
     default void addWaypointsToCompass(LocalPlayer localPlayer) {}
+
+    default String getName() { return "No map";}
 }

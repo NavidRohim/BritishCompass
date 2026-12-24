@@ -44,11 +44,6 @@ public class ClientCommon
     public static void init()
     {
         compass = Compass.init();
-
-        EntryManager.registerPersistentPin(PinEntry.PIN_ID, PinEntry.CODEC);
-        EntryManager.registerPersistentPin(TimedPin.PIN_ID, TimedPin.CODEC);
-        EntryManager.registerPersistentPin(DeathPin.PIN_ID, DeathPin.CODEC);
-        EntryManager.registerPersistentPin(LastSleptBedPin.PIN_ID, LastSleptBedPin.CODEC);
     }
 
     public static void initNativeEntryGroups()
@@ -70,6 +65,7 @@ public class ClientCommon
             {
                 group.loadSettings(entry.getValue());
             }
+            Constants.LOG.info("Loaded settings for group '{}'", entry.getKey());
         });
     }
 

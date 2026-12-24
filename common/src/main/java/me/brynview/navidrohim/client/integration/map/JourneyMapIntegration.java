@@ -27,6 +27,12 @@ public class JourneyMapIntegration implements IClientPlugin, MapIntegration
     private IClientAPI api;
     private MapModIntegrationWaypointGroup waypointGroup;
 
+    @Override
+    public String getName()
+    {
+        return "JourneyMap";
+    }
+
     private boolean isActive()
     {
         return IntegrationHandler.mapModIntegrationWaypointGroup.getSettings().enabled.getValue() && IntegrationHandler.mapModIntegrationWaypointGroup.getSettings().getSetting(MapModIntegrationWaypointGroup.PINS_IN_MAP);

@@ -1,6 +1,5 @@
-# Alpha 51
+# Alpha 53
 
-- JourneyMap integrated waypoints can now show an entry's associated image. Override `sprite()` in EntryRenderer.
-- Added description to JM "Pins" group.
-- Fixed bug where a TimedPin's seconds value wouldn't be shown.
-- Fixed bug where a TimedPin's JM waypoint would not be removed upon expiry.
+- Added new API events.
+- Refactoring for new API
+- Fixed bug where map integration singleton waypoints would not be removed when the singleton was replaced, creating a scenario where multiple singletons could exist.

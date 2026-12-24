@@ -37,8 +37,11 @@ public final class IntegrationHandler
 
     public static void setMapMod(MapIntegration mapMod)
     {
+        mapMod.init(mapModIntegrationWaypointGroup);
         IntegrationHandler.mapMod = mapMod;
         mapModIntegrationWaypointGroup.setMapMod(mapMod);
+
+        Constants.LOG.info("Map mod loaded: {}", mapMod.getName());
     }
 
     public static void initIntegration()
@@ -50,8 +53,8 @@ public final class IntegrationHandler
 
         if (Services.PLATFORM.isModLoaded(XAEROS_MOD_ID))
         {
-            mapMod = new XaerosIntegration();
             initEvents();
+            setMapMod(new XaerosIntegration());
         }
     }
 

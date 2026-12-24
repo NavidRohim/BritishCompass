@@ -2,7 +2,14 @@ package me.brynview.navidrohim.client;
 
 import me.brynview.navidrohim.BritishCompass;
 import me.brynview.navidrohim.Constants;
+import me.brynview.navidrohim.client.api.events.CompassEvents;
 import me.brynview.navidrohim.client.compass.Compass;
+import me.brynview.navidrohim.client.compass.EntryManager;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.DeathPin;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.LastSleptBedPin;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.PinEntry;
+import me.brynview.navidrohim.client.compass.entry.impl.pins.TimedPin;
+import me.brynview.navidrohim.client.compass.events.InternalEventDispatcher;
 import me.brynview.navidrohim.client.integration.IntegrationHandler;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
 import net.fabricmc.api.ClientModInitializer;
@@ -18,9 +25,16 @@ import net.minecraft.resources.Identifier;
 
 public class FabricMainClient implements ClientModInitializer
 {
+
     @Override
     public void onInitializeClient()
     {
+        CompassEvents.REGISTER_ENTRY.register((IdAndCCollector) -> {
+            IdAndCCollector.add(new CompassEvents.IdAndCodec<>(PinEntry.PIN_ID, PinEntry.CODEC));
+            IdAndCCollector.add(new CompassEvents.IdAndCodec<>(TimedPin.PIN_ID, TimedPin.CODEC));
+            IdAndCCollector.add(new CompassEvents.IdAndCodec<>(DeathPin.PIN_ID, DeathPin.CODEC));
+            IdAndCCollector.add(new CompassEvents.IdAndCodec<>(LastSleptBedPin.PIN_ID, LastSleptBedPin.CODEC));
+        });
         HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath(Constants.MOD_ID, "compass_hud"), this.compassHudLayer());
 
         ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> ClientCommon.leaveServerEvent());
@@ -38,7 +52,14 @@ public class FabricMainClient implements ClientModInitializer
             IntegrationHandler.initIntegration();
             ClientCommon.initNativeEntryGroups();
         });
+        InternalEventDispatcher.ENTRY_REGISTER.fire((idAndCodec) ->
+        {
+            EntryManager.registerPersistentPin(idAndCodec.id(), idAndCodec.codec());
+            Constants.LOG.info("Registered pin: {}", idAndCodec.id());
+        });
+
         initKeybinds();
+
         ClientCommon.init();
     }
 
