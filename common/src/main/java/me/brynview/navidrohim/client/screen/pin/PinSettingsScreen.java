@@ -65,11 +65,12 @@ public class PinSettingsScreen extends Screen implements DummyPin
         }
 
         Button doneButton = Button.builder(CommonComponents.GUI_CONTINUE, (_) -> this.onClose()).build();
-        SpriteIconButton resetButton = SpriteIconButton.builder(Component.literal("Reset"), (_) -> this.reset(), true)
+        SpriteIconButton resetButton = SpriteIconButton.builder(Component.literal("Reset"), (_) -> this.reset(originalEntrySettings), true)
                 .sprite(Identifier.withDefaultNamespace("friends/cancel"), 15, 15)
                 .bounds(0, 0, 20, 20)
                 .tooltip(Component.literal("Reset"))
                 .build();
+
         SpriteIconButton cancelButton = SpriteIconButton.builder(CommonComponents.EMPTY, (_) -> {
                     settings.setValues(originalEntrySettings);
                     this.onClose();
@@ -79,9 +80,18 @@ public class PinSettingsScreen extends Screen implements DummyPin
                 .tooltip(CommonComponents.GUI_CANCEL)
                 .build();
 
+        SpriteIconButton absoluteReset = SpriteIconButton.builder(CommonComponents.EMPTY, (_) -> {
+                    this.reset(EntrySettings.configuredDefaults());
+                }, true)
+                .sprite(Identifier.withDefaultNamespace("friends/cancel"), 15, 15)
+                .bounds(0, 0, 20, 20)
+                .tooltip(Component.literal("Reset to defaults"))
+                .build();
+
         menuLayout.addChild(doneButton);
         menuLayout.addChild(resetButton);
         menuLayout.addChild(cancelButton);
+        menuLayout.addChild(absoluteReset);
 
         master.addChild(optionsGrid);
         master.addChild(menuLayout, LayoutSettings::alignHorizontallyCenter);
@@ -91,9 +101,9 @@ public class PinSettingsScreen extends Screen implements DummyPin
         master.visitWidgets(this::addRenderableWidget);
     }
 
-    public void reset()
+    public void reset(EntrySettings settings)
     {
-        this.settings.setValues(originalEntrySettings);
+        this.settings.setValues(settings);
         this.clearWidgets();
         this.init();
     }
