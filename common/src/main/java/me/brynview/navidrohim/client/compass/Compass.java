@@ -59,7 +59,7 @@ public class Compass
     public Minecraft mc;
 
     private int zoomAlertTick = 0;
-    private int displayZoom = 1;
+    private float displayZoom = 1;
     public float zoomAmount = 1;
 
     // Yaw smoothing. Higher zoom spreads each degree over more pixels, so the compass is eased to stop it feeling twitchy.
@@ -101,7 +101,7 @@ public class Compass
         float yaw = smoothYaw(mc.gameRenderer.mainCamera().yaw());
         boolean compassView = !(KeyHandler.ENTRY_HUD_KEY.isDown() || currentScreen instanceof PinSearchScreen || forcePinView);
 
-        int highlightArea = Math.min(HIGHLIGHT_BOUNDS * displayZoom * 2, compassWidth / 2);
+        float highlightArea = Math.min(HIGHLIGHT_BOUNDS * displayZoom * 2, compassWidth / 2F);
         context = new CompassContext(compassWidth, highlightArea, x, y, yaw, player, partialTicks, zoomAmount, trackedPin != null);
 
         // Compass background
@@ -210,7 +210,7 @@ public class Compass
 
     private void drawZoomLevelEffects(GuiGraphicsExtractor guiGraphicsExtractor, int colour)
     {
-        String amount = String.valueOf(displayZoom);
+        String amount = BritishCompass.getConfig().debug() ? String.valueOf(displayZoom) : String.valueOf((int) displayZoom);
         guiGraphicsExtractor.text(mc.font, amount, context.leftContentX - mc.font.width(amount), context.getYRowOnCompass(0), colour, true);
 
         int right = context.centerX + context.highlightArea;
@@ -368,7 +368,7 @@ public class Compass
      */
     private float smoothYaw(float targetYaw)
     {
-        if (zoomAmount == 1)
+        if (zoomAmount <= 1.1)
         {
             return targetYaw;
         }
@@ -389,13 +389,14 @@ public class Compass
         return displayYaw;
     }
 
-    public void displayZoom(int zoomStep)
+    public void displayZoom(Float zoomStep, boolean step)
     {
-        int newZoomAmount = displayZoom + zoomStep;
+        float newZoomAmount = step ? displayZoom + zoomStep : zoomStep;
 
-        if (newZoomAmount < 1)
+        if (newZoomAmount <= 1.1)
         {
             displayZoom = 1;
+            zoomAmount = 1;
             return;
         }
 
@@ -406,7 +407,7 @@ public class Compass
         context.player.playSound(ClientCommon.SCROLL, 0.04f, 1.5f);
     }
 
-    public void tick(@NotNull LocalPlayer player)
+    public void tick(@NotNull LocalPlayer player, Float integrationZoomLevel)
     {
         if (!BritishCompass.getConfig().shouldRenderCompass())
         {
@@ -425,6 +426,11 @@ public class Compass
 
         EntryManager.tick(player);
         zoomAlertTick--;
+
+        if (integrationZoomLevel > 1.01F)
+        {
+            Compass.getInstance().displayZoom(integrationZoomLevel, false);
+        }
     }
 
     public void delete(@Nullable AbstractEntry entry)

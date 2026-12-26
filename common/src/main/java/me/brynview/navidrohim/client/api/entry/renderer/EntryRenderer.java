@@ -309,7 +309,7 @@ public class EntryRenderer<T extends AbstractEntry>
         int finalWidth = markerWidth + (LEFT_RIGHT_MARGINS * 2);
         int finalHeight = mc.font.lineHeight + TOP_BOTTOM_MARGINS;
 
-        guiGraphicsExtractor.fill(initialX, initialY, x + markerWidth + LEFT_RIGHT_MARGINS, y + mc.font.lineHeight, owner.highlightBgColour);
+        guiGraphicsExtractor.fill(initialX + 1, initialY, x + markerWidth + LEFT_RIGHT_MARGINS, y + mc.font.lineHeight, owner.highlightBgColour);
 
         if (!this.owner.getSettings().isPersistent())
         {

@@ -52,7 +52,7 @@ public final class CompassContext
 
     public CompassContext(
             int width,
-            int highlightArea,
+            float highlightArea,
             int x,
             int y,
             float yaw,
@@ -84,7 +84,7 @@ public final class CompassContext
 
         this.yaw = yaw;
         this.playerPosition = mc.gameRenderer.mainCamera().position();
-        this.highlightArea = highlightArea;
+        this.highlightArea = (int) highlightArea;
     }
 
     public String calculateDisplayableSpeed(Entity speedForEntity, boolean includeVerticalVector)

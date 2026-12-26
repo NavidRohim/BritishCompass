@@ -24,7 +24,6 @@ repositories {
     maven {
         url = "https://maven.isxander.dev/releases"
     }
-
 }
 
 dependencies {

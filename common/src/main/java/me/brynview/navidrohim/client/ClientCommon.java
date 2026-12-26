@@ -11,11 +11,8 @@ import me.brynview.navidrohim.client.compass.events.InternalEventDispatcher;
 import me.brynview.navidrohim.client.integration.IntegrationHandler;
 import me.brynview.navidrohim.client.compass.entry.impl.entrygroup.MapEntryGroup;
 import me.brynview.navidrohim.client.compass.entry.impl.entrygroup.VehicleEntryGroup;
-import me.brynview.navidrohim.client.compass.entry.impl.pins.DeathPin;
-import me.brynview.navidrohim.client.compass.entry.impl.pins.LastSleptBedPin;
-import me.brynview.navidrohim.client.compass.entry.impl.pins.PinEntry;
-import me.brynview.navidrohim.client.compass.entry.impl.pins.TimedPin;
 import me.brynview.navidrohim.client.keybinds.KeyHandler;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -69,10 +66,10 @@ public class ClientCommon
         });
     }
 
-    public static void tickClient(@NotNull LocalPlayer player)
+    public static void tickClient(@NotNull LocalPlayer player, Float integrationZoomLevel)
     {
         IntegrationHandler.tick(player);
-        Compass.getInstance().tick(player);
+        Compass.getInstance().tick(player, integrationZoomLevel);
         KeyHandler.tick();
     }
 
@@ -96,9 +93,9 @@ public class ClientCommon
         {
             if (scrollingUp) // scroll up
             {
-                Compass.getInstance().displayZoom(1);
+                Compass.getInstance().displayZoom(1F, true);
             } else if (scrollingDown) {
-                Compass.getInstance().displayZoom(-1);
+                Compass.getInstance().displayZoom(-1F, true);
             }
             return true;
         }
